@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Music User Token</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  textarea { width: 100%; height: 120px; font: 12px monospace; }
+  button { font-size: 16px; padding: 8px 16px; }
+</style>
+<script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" data-web-components async></script>
+</head>
+<body>
+<h1>Apple Music User Token</h1>
+<p>1. Developer Token einfügen (aus <code>make_developer_token.py</code>):</p>
+<textarea id="dev"></textarea>
+<p>2. <button id="go">Mit Apple Music anmelden</button></p>
+<p>3. Diesen User Token in die Claude-Konfiguration kopieren:</p>
+<textarea id="out" readonly></textarea>
+<p id="msg"></p>
+<script>
+  document.getElementById('go').onclick = async () => {
+    const msg = document.getElementById('msg');
+    try {
+      const developerToken = document.getElementById('dev').value.trim();
+      await MusicKit.configure({ developerToken, app: { name: 'Claude Apple Music MCP', build: '1.0' } });
+      const userToken = await MusicKit.getInstance().authorize();
+      document.getElementById('out').value = userToken;
+      msg.textContent = 'Fertig ✔';
+    } catch (e) {
+      msg.textContent = 'Fehler: ' + e;
+    }
+  };
+</script>
+</body>
+</html>
