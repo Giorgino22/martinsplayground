@@ -15,6 +15,12 @@ Each folder is deployed as its own Cloudflare Pages project; pushing to
 | `nizza/`      | `nizza.odermatts.ch`         | **The app.** Installable PWA hub: home launcher + `/aura/`, `/chooser/`, `/hater/`. Needs D1 (`DB`), Workers AI (`AI`), R2 (`BUCKET`). |
 | `Pastonmartin/` | `chooser.odermatts.ch` | Value-Wetten für Sporttip: faire Quoten aus Pinnacle/Betfair, Mindestquoten für viele Wettarten, Live-Quoten, Kombi, Tagebuch, Backtest. Python in GitHub Actions erzeugt die Daten. Root directory `Pastonmartin`, output `site`, optional D1 (`DB`), `ODDS_API_KEY`, `JOURNAL_KEY`. See `Pastonmartin/README.md`. |
 
+## Tools (keine Websites)
+
+| Folder | What it does |
+|---|---|
+| `apple-music-mcp/` | MCP-Server für Claude Desktop auf dem Mac: Claude kuratiert deine Apple-Music-Playlists (Mediathek via Music-App + ganzer Katalog). Setup in `apple-music-mcp/README.md`. |
+
 ### nizza app (everything in one PWA)
 
 `nizza/` is one Cloudflare Pages project (build output dir `nizza`) serving the whole app:
