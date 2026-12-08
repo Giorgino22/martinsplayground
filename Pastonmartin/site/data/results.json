@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T03:46:02+00:00",
+ "generated": "2026-12-08T17:06:03+00:00",
  "results": [
   {
    "id": "E0:2026-10-10:Arsenal:Leeds",
@@ -17661,6 +17661,108 @@
     "1X": 0.5592,
     "12": 0.7516,
     "X2": 0.6892
+   }
+  },
+  {
+   "id": "SWZ:2026-12-05:Thun:Luzern",
+   "league": "SWZ",
+   "date": "2026-12-05",
+   "home": "Thun",
+   "away": "Luzern",
+   "hg": 3,
+   "ag": 3,
+   "closing_fair": {
+    "H": 0.4023,
+    "D": 0.2342,
+    "A": 0.3635,
+    "1X": 0.6365,
+    "12": 0.7658,
+    "X2": 0.5977
+   }
+  },
+  {
+   "id": "SWZ:2026-12-05:Vaduz:Young Boys",
+   "league": "SWZ",
+   "date": "2026-12-05",
+   "home": "Vaduz",
+   "away": "Young Boys",
+   "hg": 0,
+   "ag": 1,
+   "closing_fair": {
+    "H": 0.1824,
+    "D": 0.1791,
+    "A": 0.6385,
+    "1X": 0.3615,
+    "12": 0.8209,
+    "X2": 0.8176
+   }
+  },
+  {
+   "id": "SWZ:2026-12-05:Zurich:Lugano",
+   "league": "SWZ",
+   "date": "2026-12-05",
+   "home": "Zurich",
+   "away": "Lugano",
+   "hg": 1,
+   "ag": 1,
+   "closing_fair": {
+    "H": 0.2699,
+    "D": 0.2341,
+    "A": 0.496,
+    "1X": 0.504,
+    "12": 0.7659,
+    "X2": 0.7301
+   }
+  },
+  {
+   "id": "SWZ:2026-12-06:Basel:Servette",
+   "league": "SWZ",
+   "date": "2026-12-06",
+   "home": "Basel",
+   "away": "Servette",
+   "hg": 1,
+   "ag": 1,
+   "closing_fair": {
+    "H": 0.3596,
+    "D": 0.2726,
+    "A": 0.3678,
+    "1X": 0.6322,
+    "12": 0.7274,
+    "X2": 0.6404
+   }
+  },
+  {
+   "id": "SWZ:2026-12-06:Lausanne:Sion",
+   "league": "SWZ",
+   "date": "2026-12-06",
+   "home": "Lausanne",
+   "away": "Sion",
+   "hg": 2,
+   "ag": 2,
+   "closing_fair": {
+    "H": 0.2565,
+    "D": 0.2468,
+    "A": 0.4968,
+    "1X": 0.5032,
+    "12": 0.7532,
+    "X2": 0.7435
+   }
+  },
+  {
+   "id": "SWZ:2026-12-06:St. Gallen:Grasshoppers",
+   "league": "SWZ",
+   "date": "2026-12-06",
+   "home": "St. Gallen",
+   "away": "Grasshoppers",
+   "hg": 3,
+   "ag": 1,
+   "closing_fair": {
+    "H": 0.692,
+    "D": 0.1789,
+    "A": 0.1291,
+    "1X": 0.8709,
+    "12": 0.8211,
+    "X2": 0.308
    }
   }
  ]
