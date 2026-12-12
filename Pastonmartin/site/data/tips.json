@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated": "2026-12-11T22:19:40+00:00",
+ "generated": "2026-12-12T07:13:59+00:00",
  "params": {
   "model": {
    "decay": 0.003,
@@ -216,1539 +216,6 @@
  },
  "odds_api": false,
  "matches": [
-  {
-   "id": "D2:2026-12-11:Bielefeld:Kaiserslautern",
-   "league": "D2",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T17:30:00+00:00",
-   "home": "Bielefeld",
-   "away": "Kaiserslautern",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     2.02,
-     3.7,
-     4.1
-    ],
-    "OU": [
-     1.94,
-     2.04
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.4577,
-     0.2641,
-     0.2783
-    ],
-    "OU": [
-     0.508,
-     0.492
-    ]
-   },
-   "expected_goals": [
-    1.55,
-    1.16
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.492,
-       "p_market": 0.492,
-       "p_model": 0.4577,
-       "fair": 2.0326,
-       "min_odds": 2.053
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2672,
-       "p_market": 0.2672,
-       "p_model": 0.2641,
-       "fair": 3.7432,
-       "min_odds": 3.7806
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.2409,
-       "p_market": 0.2409,
-       "p_model": 0.2783,
-       "fair": 4.1516,
-       "min_odds": 4.1931
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.7591,
-       "p_market": 0.7591,
-       "p_model": 0.7217,
-       "fair": 1.3173,
-       "min_odds": 1.3305
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7328,
-       "p_market": 0.7328,
-       "p_model": 0.7359,
-       "fair": 1.3645,
-       "min_odds": 1.3782
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.508,
-       "p_market": 0.508,
-       "p_model": 0.5423,
-       "fair": 1.9684,
-       "min_odds": 1.9881
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.768,
-       "p_market": 0.768,
-       "p_model": 0.7585,
-       "fair": 1.302,
-       "min_odds": 1.3411
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.232,
-       "p_market": 0.232,
-       "p_model": 0.2415,
-       "fair": 4.3111,
-       "min_odds": 4.4404
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.5127,
-       "p_market": 0.5127,
-       "p_model": 0.508,
-       "fair": 1.9506,
-       "min_odds": 1.9896
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.4873,
-       "p_market": 0.4873,
-       "p_model": 0.492,
-       "fair": 2.052,
-       "min_odds": 2.093
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.2921,
-       "p_market": 0.2921,
-       "p_model": 0.2874,
-       "fair": 3.4235,
-       "min_odds": 3.5262
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.7079,
-       "p_market": 0.7079,
-       "p_model": 0.7126,
-       "fair": 1.4126,
-       "min_odds": 1.455
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.5459,
-       "p_market": 0.5459,
-       "p_model": 0.546,
-       "fair": 1.8318,
-       "min_odds": 1.8868
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.4541,
-       "p_market": 0.4541,
-       "p_model": 0.454,
-       "fair": 2.2022,
-       "min_odds": 2.2683
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "D2:2026-12-11:Magdeburg:Nurnberg",
-   "league": "D2",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T17:30:00+00:00",
-   "home": "Magdeburg",
-   "away": "Nurnberg",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     1.82,
-     4.4,
-     4.3
-    ],
-    "OU": [
-     1.5,
-     2.9
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.5243,
-     0.2176,
-     0.2581
-    ],
-    "OU": [
-     0.6926,
-     0.3074
-    ]
-   },
-   "expected_goals": [
-    2.12,
-    1.45
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.5464,
-       "p_market": 0.5464,
-       "p_model": 0.5243,
-       "fair": 1.8301,
-       "min_odds": 1.8485
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2242,
-       "p_market": 0.2242,
-       "p_model": 0.2176,
-       "fair": 4.461,
-       "min_odds": 4.5056
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.2294,
-       "p_market": 0.2294,
-       "p_model": 0.2581,
-       "fair": 4.3586,
-       "min_odds": 4.4022
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.7706,
-       "p_market": 0.7706,
-       "p_model": 0.7419,
-       "fair": 1.2977,
-       "min_odds": 1.3107
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7758,
-       "p_market": 0.7758,
-       "p_model": 0.7824,
-       "fair": 1.2889,
-       "min_odds": 1.3018
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.4536,
-       "p_market": 0.4536,
-       "p_model": 0.4757,
-       "fair": 2.2046,
-       "min_odds": 2.2266
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.8638,
-       "p_market": 0.8638,
-       "p_model": 0.876,
-       "fair": 1.1577,
-       "min_odds": 1.1924
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.1362,
-       "p_market": 0.1362,
-       "p_model": 0.124,
-       "fair": 7.3415,
-       "min_odds": 7.5617
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.6618,
-       "p_market": 0.6618,
-       "p_model": 0.6926,
-       "fair": 1.5111,
-       "min_odds": 1.5413
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.3382,
-       "p_market": 0.3382,
-       "p_model": 0.3074,
-       "fair": 2.9566,
-       "min_odds": 3.0158
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.4446,
-       "p_market": 0.4446,
-       "p_model": 0.4792,
-       "fair": 2.2491,
-       "min_odds": 2.3165
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.5554,
-       "p_market": 0.5554,
-       "p_model": 0.5208,
-       "fair": 1.8006,
-       "min_odds": 1.8546
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.6509,
-       "p_market": 0.6509,
-       "p_model": 0.6787,
-       "fair": 1.5363,
-       "min_odds": 1.5824
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.3491,
-       "p_market": 0.3491,
-       "p_model": 0.3213,
-       "fair": 2.8646,
-       "min_odds": 2.9505
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "D1:2026-12-11:Hamburg:Schalke 04",
-   "league": "D1",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T19:30:00+00:00",
-   "home": "Hamburg",
-   "away": "Schalke 04",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     2.34,
-     3.65,
-     3.3
-    ],
-    "OU": [
-     1.78,
-     2.24
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.5502,
-     0.2623,
-     0.1876
-    ],
-    "OU": [
-     0.4353,
-     0.5647
-    ]
-   },
-   "expected_goals": [
-    1.59,
-    0.82
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.4259,
-       "p_market": 0.4259,
-       "p_model": 0.5502,
-       "fair": 2.3481,
-       "min_odds": 2.3715
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2725,
-       "p_market": 0.2725,
-       "p_model": 0.2623,
-       "fair": 3.6691,
-       "min_odds": 3.7058
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.3016,
-       "p_market": 0.3016,
-       "p_model": 0.1876,
-       "fair": 3.316,
-       "min_odds": 3.3491
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.6984,
-       "p_market": 0.6984,
-       "p_model": 0.8124,
-       "fair": 1.4318,
-       "min_odds": 1.4461
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7275,
-       "p_market": 0.7275,
-       "p_model": 0.7377,
-       "fair": 1.3747,
-       "min_odds": 1.3884
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.5741,
-       "p_market": 0.5741,
-       "p_model": 0.4498,
-       "fair": 1.7418,
-       "min_odds": 1.7592
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.7983,
-       "p_market": 0.7983,
-       "p_model": 0.7016,
-       "fair": 1.2527,
-       "min_odds": 1.2903
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.2017,
-       "p_market": 0.2017,
-       "p_model": 0.2984,
-       "fair": 4.9569,
-       "min_odds": 5.1056
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.5579,
-       "p_market": 0.5579,
-       "p_model": 0.4353,
-       "fair": 1.7924,
-       "min_odds": 1.8283
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.4421,
-       "p_market": 0.4421,
-       "p_model": 0.5647,
-       "fair": 2.2619,
-       "min_odds": 2.3072
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.3324,
-       "p_market": 0.3324,
-       "p_model": 0.2253,
-       "fair": 3.0087,
-       "min_odds": 3.0989
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.6676,
-       "p_market": 0.6676,
-       "p_model": 0.7747,
-       "fair": 1.4978,
-       "min_odds": 1.5428
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.5944,
-       "p_market": 0.5944,
-       "p_model": 0.4535,
-       "fair": 1.6824,
-       "min_odds": 1.7329
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.4056,
-       "p_market": 0.4056,
-       "p_model": 0.5465,
-       "fair": 2.4654,
-       "min_odds": 2.5394
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "F1:2026-12-11:Auxerre:Toulouse",
-   "league": "F1",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T19:45:00+00:00",
-   "home": "Auxerre",
-   "away": "Toulouse",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     4.3,
-     3.9,
-     1.93
-    ],
-    "OU": [
-     1.8,
-     2.2
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.3248,
-     0.2763,
-     0.3989
-    ],
-    "OU": [
-     0.4782,
-     0.5218
-    ]
-   },
-   "expected_goals": [
-    1.21,
-    1.37
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.2302,
-       "p_market": 0.2302,
-       "p_model": 0.3248,
-       "fair": 4.3437,
-       "min_odds": 4.3871
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.254,
-       "p_market": 0.254,
-       "p_model": 0.2763,
-       "fair": 3.937,
-       "min_odds": 3.9763
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.5158,
-       "p_market": 0.5158,
-       "p_model": 0.3989,
-       "fair": 1.9388,
-       "min_odds": 1.9582
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.4842,
-       "p_market": 0.4842,
-       "p_model": 0.6011,
-       "fair": 2.0652,
-       "min_odds": 2.0858
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.746,
-       "p_market": 0.746,
-       "p_model": 0.7237,
-       "fair": 1.3405,
-       "min_odds": 1.3539
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.7698,
-       "p_market": 0.7698,
-       "p_model": 0.6752,
-       "fair": 1.2991,
-       "min_odds": 1.3121
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.7946,
-       "p_market": 0.7946,
-       "p_model": 0.7363,
-       "fair": 1.2584,
-       "min_odds": 1.2962
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.2054,
-       "p_market": 0.2054,
-       "p_model": 0.2637,
-       "fair": 4.8695,
-       "min_odds": 5.0156
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.5507,
-       "p_market": 0.5507,
-       "p_model": 0.4782,
-       "fair": 1.8158,
-       "min_odds": 1.8521
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.4493,
-       "p_market": 0.4493,
-       "p_model": 0.5218,
-       "fair": 2.2259,
-       "min_odds": 2.2704
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.3279,
-       "p_market": 0.3279,
-       "p_model": 0.2611,
-       "fair": 3.0499,
-       "min_odds": 3.1414
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.6721,
-       "p_market": 0.6721,
-       "p_model": 0.7389,
-       "fair": 1.4878,
-       "min_odds": 1.5325
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.5697,
-       "p_market": 0.5697,
-       "p_model": 0.5311,
-       "fair": 1.7553,
-       "min_odds": 1.808
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.4303,
-       "p_market": 0.4303,
-       "p_model": 0.4689,
-       "fair": 2.3239,
-       "min_odds": 2.3936
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "I1:2026-12-11:Udinese:Frosinone",
-   "league": "I1",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T19:45:00+00:00",
-   "home": "Udinese",
-   "away": "Frosinone",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     3.15,
-     3.8,
-     2.34
-    ],
-    "OU": [
-     1.65,
-     2.5
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.2806,
-     0.2067,
-     0.5127
-    ],
-    "OU": [
-     0.7587,
-     0.2413
-    ]
-   },
-   "expected_goals": [
-    1.69,
-    2.29
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.3148,
-       "p_market": 0.3148,
-       "p_model": 0.2806,
-       "fair": 3.1769,
-       "min_odds": 3.2087
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2606,
-       "p_market": 0.2606,
-       "p_model": 0.2067,
-       "fair": 3.8378,
-       "min_odds": 3.8762
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.4247,
-       "p_market": 0.4247,
-       "p_model": 0.5127,
-       "fair": 2.3548,
-       "min_odds": 2.3783
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.5753,
-       "p_market": 0.5753,
-       "p_model": 0.4873,
-       "fair": 1.7381,
-       "min_odds": 1.7555
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7394,
-       "p_market": 0.7394,
-       "p_model": 0.7933,
-       "fair": 1.3524,
-       "min_odds": 1.3659
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.6852,
-       "p_market": 0.6852,
-       "p_model": 0.7194,
-       "fair": 1.4594,
-       "min_odds": 1.474
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.8281,
-       "p_market": 0.8281,
-       "p_model": 0.9105,
-       "fair": 1.2076,
-       "min_odds": 1.2438
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.1719,
-       "p_market": 0.1719,
-       "p_model": 0.0895,
-       "fair": 5.8178,
-       "min_odds": 5.9924
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.6033,
-       "p_market": 0.6033,
-       "p_model": 0.7587,
-       "fair": 1.6575,
-       "min_odds": 1.6907
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.3967,
-       "p_market": 0.3967,
-       "p_model": 0.2413,
-       "fair": 2.5209,
-       "min_odds": 2.5713
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.3786,
-       "p_market": 0.3786,
-       "p_model": 0.5623,
-       "fair": 2.6415,
-       "min_odds": 2.7207
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.6214,
-       "p_market": 0.6214,
-       "p_model": 0.4377,
-       "fair": 1.6092,
-       "min_odds": 1.6575
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.6304,
-       "p_market": 0.6304,
-       "p_model": 0.736,
-       "fair": 1.5863,
-       "min_odds": 1.6339
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.3696,
-       "p_market": 0.3696,
-       "p_model": 0.264,
-       "fair": 2.7056,
-       "min_odds": 2.7868
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "E1:2026-12-11:Bolton:Wrexham",
-   "league": "E1",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T20:00:00+00:00",
-   "home": "Bolton",
-   "away": "Wrexham",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     2.98,
-     3.35,
-     2.68
-    ],
-    "OU": [
-     2.26,
-     1.76
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.4352,
-     0.2473,
-     0.3174
-    ],
-    "OU": [
-     0.5969,
-     0.4031
-    ]
-   },
-   "expected_goals": [
-    1.68,
-    1.41
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.3332,
-       "p_market": 0.3332,
-       "p_model": 0.4352,
-       "fair": 3.0016,
-       "min_odds": 3.0316
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2961,
-       "p_market": 0.2961,
-       "p_model": 0.2473,
-       "fair": 3.3769,
-       "min_odds": 3.4106
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.3707,
-       "p_market": 0.3707,
-       "p_model": 0.3174,
-       "fair": 2.6975,
-       "min_odds": 2.7245
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.6293,
-       "p_market": 0.6293,
-       "p_model": 0.6826,
-       "fair": 1.5891,
-       "min_odds": 1.605
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7039,
-       "p_market": 0.7039,
-       "p_model": 0.7527,
-       "fair": 1.4207,
-       "min_odds": 1.4349
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.6668,
-       "p_market": 0.6668,
-       "p_model": 0.5648,
-       "fair": 1.4996,
-       "min_odds": 1.5146
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.7113,
-       "p_market": 0.7113,
-       "p_model": 0.8194,
-       "fair": 1.4058,
-       "min_odds": 1.448
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.2887,
-       "p_market": 0.2887,
-       "p_model": 0.1806,
-       "fair": 3.4643,
-       "min_odds": 3.5683
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.4368,
-       "p_market": 0.4368,
-       "p_model": 0.5969,
-       "fair": 2.2891,
-       "min_odds": 2.3349
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.5632,
-       "p_market": 0.5632,
-       "p_model": 0.4031,
-       "fair": 1.7757,
-       "min_odds": 1.8112
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.2279,
-       "p_market": 0.2279,
-       "p_model": 0.3732,
-       "fair": 4.3879,
-       "min_odds": 4.5196
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.7721,
-       "p_market": 0.7721,
-       "p_model": 0.6268,
-       "fair": 1.2952,
-       "min_odds": 1.334
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.5075,
-       "p_market": 0.5075,
-       "p_model": 0.6205,
-       "fair": 1.9706,
-       "min_odds": 2.0297
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.4925,
-       "p_market": 0.4925,
-       "p_model": 0.3795,
-       "fair": 2.0303,
-       "min_odds": 2.0912
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "SP1:2026-12-11:Elche:Sevilla",
-   "league": "SP1",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T20:00:00+00:00",
-   "home": "Elche",
-   "away": "Sevilla",
-   "reference": "Betfair",
-   "ref_odds": {
-    "1X2": [
-     4.1,
-     3.75,
-     2.0
-    ],
-    "OU": [
-     1.98,
-     2.0
-    ]
-   },
-   "model": {
-    "1X2": [
-     0.3917,
-     0.2651,
-     0.3432
-    ],
-    "OU": [
-     0.527,
-     0.473
-    ]
-   },
-   "expected_goals": [
-    1.45,
-    1.34
-   ],
-   "markets": {
-    "1X2": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "H",
-       "short": "1",
-       "name": "Heimsieg",
-       "p": 0.2404,
-       "p_market": 0.2404,
-       "p_model": 0.3917,
-       "fair": 4.1594,
-       "min_odds": 4.201
-      },
-      {
-       "key": "D",
-       "short": "X",
-       "name": "Unentschieden",
-       "p": 0.2631,
-       "p_market": 0.2631,
-       "p_model": 0.2651,
-       "fair": 3.8009,
-       "min_odds": 3.8389
-      },
-      {
-       "key": "A",
-       "short": "2",
-       "name": "Auswärtssieg",
-       "p": 0.4965,
-       "p_market": 0.4965,
-       "p_model": 0.3432,
-       "fair": 2.0142,
-       "min_odds": 2.0343
-      }
-     ]
-    },
-    "DC": {
-     "edge": 0.01,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "1X",
-       "short": "1X",
-       "name": "Heim oder Remis",
-       "p": 0.5035,
-       "p_market": 0.5035,
-       "p_model": 0.6568,
-       "fair": 1.986,
-       "min_odds": 2.0059
-      },
-      {
-       "key": "12",
-       "short": "12",
-       "name": "Kein Remis",
-       "p": 0.7369,
-       "p_market": 0.7369,
-       "p_model": 0.7349,
-       "fair": 1.357,
-       "min_odds": 1.3706
-      },
-      {
-       "key": "X2",
-       "short": "X2",
-       "name": "Remis oder Gast",
-       "p": 0.7596,
-       "p_market": 0.7596,
-       "p_model": 0.6083,
-       "fair": 1.3165,
-       "min_odds": 1.3297
-      }
-     ]
-    },
-    "OU15": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O15",
-       "short": "Ü1.5",
-       "name": "Über 1.5 Tore",
-       "p": 0.7621,
-       "p_market": 0.7621,
-       "p_model": 0.7723,
-       "fair": 1.3122,
-       "min_odds": 1.3516
-      },
-      {
-       "key": "U15",
-       "short": "U1.5",
-       "name": "Unter 1.5 Tore",
-       "p": 0.2379,
-       "p_market": 0.2379,
-       "p_model": 0.2277,
-       "fair": 4.203,
-       "min_odds": 4.3291
-      }
-     ]
-    },
-    "OU": {
-     "edge": 0.02,
-     "max_odds": 8.0,
-     "derived": false,
-     "selections": [
-      {
-       "key": "O",
-       "short": "Ü2.5",
-       "name": "Über 2.5 Tore",
-       "p": 0.5025,
-       "p_market": 0.5025,
-       "p_model": 0.527,
-       "fair": 1.9899,
-       "min_odds": 2.0297
-      },
-      {
-       "key": "U",
-       "short": "U2.5",
-       "name": "Unter 2.5 Tore",
-       "p": 0.4975,
-       "p_market": 0.4975,
-       "p_model": 0.473,
-       "fair": 2.0102,
-       "min_odds": 2.0504
-      }
-     ]
-    },
-    "OU35": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "O35",
-       "short": "Ü3.5",
-       "name": "Über 3.5 Tore",
-       "p": 0.2847,
-       "p_market": 0.2847,
-       "p_model": 0.3047,
-       "fair": 3.5123,
-       "min_odds": 3.6177
-      },
-      {
-       "key": "U35",
-       "short": "U3.5",
-       "name": "Unter 3.5 Tore",
-       "p": 0.7153,
-       "p_market": 0.7153,
-       "p_model": 0.6953,
-       "fair": 1.398,
-       "min_odds": 1.44
-      }
-     ]
-    },
-    "BTTS": {
-     "edge": 0.03,
-     "max_odds": 8.0,
-     "derived": true,
-     "selections": [
-      {
-       "key": "BY",
-       "short": "Ja",
-       "name": "Beide Teams treffen",
-       "p": 0.5384,
-       "p_market": 0.5384,
-       "p_model": 0.5701,
-       "fair": 1.8575,
-       "min_odds": 1.9132
-      },
-      {
-       "key": "BN",
-       "short": "Nein",
-       "name": "Nicht beide treffen",
-       "p": 0.4616,
-       "p_market": 0.4616,
-       "p_model": 0.4299,
-       "fair": 2.1662,
-       "min_odds": 2.2312
-      }
-     ]
-    }
-   }
-  },
   {
    "id": "D2:2026-12-12:Braunschweig:Karlsruhe",
    "league": "D2",
@@ -2169,7 +636,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5661,
        "p_market": 0.5661,
-       "p_model": 0.5545,
+       "p_model": 0.5546,
        "fair": 1.7663,
        "min_odds": 1.8193
       },
@@ -2179,7 +646,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4339,
        "p_market": 0.4339,
-       "p_model": 0.4455,
+       "p_model": 0.4454,
        "fair": 2.3049,
        "min_odds": 2.3741
       }
@@ -2361,7 +828,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.3306,
        "p_market": 0.3306,
-       "p_model": 0.2355,
+       "p_model": 0.2356,
        "fair": 3.0247,
        "min_odds": 3.1155
       },
@@ -2371,7 +838,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.6694,
        "p_market": 0.6694,
-       "p_model": 0.7645,
+       "p_model": 0.7644,
        "fair": 1.4939,
        "min_odds": 1.5387
       }
@@ -2427,13 +894,13 @@
    },
    "model": {
     "1X2": [
-     0.2208,
+     0.2209,
      0.258,
      0.5211
     ],
     "OU": [
-     0.4868,
-     0.5132
+     0.4869,
+     0.5131
     ]
    },
    "expected_goals": [
@@ -2452,7 +919,7 @@
        "name": "Heimsieg",
        "p": 0.1355,
        "p_market": 0.1355,
-       "p_model": 0.2208,
+       "p_model": 0.2209,
        "fair": 7.3799,
        "min_odds": 7.4537
       },
@@ -2509,7 +976,7 @@
        "name": "Remis oder Gast",
        "p": 0.8645,
        "p_market": 0.8645,
-       "p_model": 0.7792,
+       "p_model": 0.7791,
        "fair": 1.1567,
        "min_odds": 1.1683
       }
@@ -2553,7 +1020,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.618,
        "p_market": 0.618,
-       "p_model": 0.4868,
+       "p_model": 0.4869,
        "fair": 1.618,
        "min_odds": 1.6504
       },
@@ -2563,7 +1030,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.382,
        "p_market": 0.382,
-       "p_model": 0.5132,
+       "p_model": 0.5131,
        "fair": 2.618,
        "min_odds": 2.6704
       }
@@ -2646,9 +1113,9 @@
    },
    "model": {
     "1X2": [
-     0.5222,
+     0.5221,
      0.2584,
-     0.2194
+     0.2195
     ],
     "OU": [
      0.4841,
@@ -2671,7 +1138,7 @@
        "name": "Heimsieg",
        "p": 0.6305,
        "p_market": 0.6305,
-       "p_model": 0.5222,
+       "p_model": 0.5221,
        "fair": 1.5861,
        "min_odds": 1.602
       },
@@ -2691,7 +1158,7 @@
        "name": "Auswärtssieg",
        "p": 0.1548,
        "p_market": 0.1548,
-       "p_model": 0.2194,
+       "p_model": 0.2195,
        "fair": 6.4617,
        "min_odds": 6.5263
       }
@@ -2708,7 +1175,7 @@
        "name": "Heim oder Remis",
        "p": 0.8452,
        "p_market": 0.8452,
-       "p_model": 0.7806,
+       "p_model": 0.7805,
        "fair": 1.1831,
        "min_odds": 1.1949
       },
@@ -2728,7 +1195,7 @@
        "name": "Remis oder Gast",
        "p": 0.3695,
        "p_market": 0.3695,
-       "p_model": 0.4778,
+       "p_model": 0.4779,
        "fair": 2.7061,
        "min_odds": 2.7332
       }
@@ -2870,8 +1337,8 @@
      0.3621
     ],
     "OU": [
-     0.3724,
-     0.6276
+     0.3725,
+     0.6275
     ]
    },
    "expected_goals": [
@@ -2991,7 +1458,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.4352,
        "p_market": 0.4352,
-       "p_model": 0.3724,
+       "p_model": 0.3725,
        "fair": 2.2976,
        "min_odds": 2.3436
       },
@@ -3001,7 +1468,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.5648,
        "p_market": 0.5648,
-       "p_model": 0.6276,
+       "p_model": 0.6275,
        "fair": 1.7706,
        "min_odds": 1.806
       }
@@ -3045,7 +1512,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5065,
        "p_market": 0.5065,
-       "p_model": 0.4474,
+       "p_model": 0.4475,
        "fair": 1.9743,
        "min_odds": 2.0336
       },
@@ -3055,7 +1522,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4935,
        "p_market": 0.4935,
-       "p_model": 0.5526,
+       "p_model": 0.5525,
        "fair": 2.0263,
        "min_odds": 2.0871
       }
@@ -3456,7 +1923,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.2412,
        "p_market": 0.2412,
-       "p_model": 0.1988,
+       "p_model": 0.1989,
        "fair": 4.1463,
        "min_odds": 4.2707
       },
@@ -3466,7 +1933,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.7588,
        "p_market": 0.7588,
-       "p_model": 0.8012,
+       "p_model": 0.8011,
        "fair": 1.3178,
        "min_odds": 1.3574
       }
@@ -3483,7 +1950,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5207,
        "p_market": 0.5207,
-       "p_model": 0.4621,
+       "p_model": 0.4622,
        "fair": 1.9204,
        "min_odds": 1.978
       },
@@ -3493,7 +1960,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4793,
        "p_market": 0.4793,
-       "p_model": 0.5379,
+       "p_model": 0.5378,
        "fair": 2.0864,
        "min_odds": 2.149
       }
@@ -3527,8 +1994,8 @@
      0.177
     ],
     "OU": [
-     0.5932,
-     0.4068
+     0.5933,
+     0.4067
     ]
    },
    "expected_goals": [
@@ -3648,7 +2115,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.6994,
        "p_market": 0.6994,
-       "p_model": 0.5932,
+       "p_model": 0.5933,
        "fair": 1.4298,
        "min_odds": 1.4584
       },
@@ -3658,7 +2125,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.3006,
        "p_market": 0.3006,
-       "p_model": 0.4068,
+       "p_model": 0.4067,
        "fair": 3.3264,
        "min_odds": 3.3929
       }
@@ -3741,7 +2208,7 @@
    },
    "model": {
     "1X2": [
-     0.3314,
+     0.3315,
      0.2331,
      0.4355
     ],
@@ -3766,7 +2233,7 @@
        "name": "Heimsieg",
        "p": 0.2549,
        "p_market": 0.2549,
-       "p_model": 0.3314,
+       "p_model": 0.3315,
        "fair": 3.923,
        "min_odds": 3.9622
       },
@@ -3823,7 +2290,7 @@
        "name": "Remis oder Gast",
        "p": 0.7451,
        "p_market": 0.7451,
-       "p_model": 0.6686,
+       "p_model": 0.6685,
        "fair": 1.3421,
        "min_odds": 1.3555
       }
@@ -4059,7 +2526,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.8549,
        "p_market": 0.8549,
-       "p_model": 0.855,
+       "p_model": 0.8549,
        "fair": 1.1698,
        "min_odds": 1.2049
       },
@@ -4069,7 +2536,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.1451,
        "p_market": 0.1451,
-       "p_model": 0.145,
+       "p_model": 0.1451,
        "fair": 6.8898,
        "min_odds": 7.0965
       }
@@ -4179,7 +2646,7 @@
    },
    "model": {
     "1X2": [
-     0.6683,
+     0.6682,
      0.1862,
      0.1456
     ],
@@ -4204,7 +2671,7 @@
        "name": "Heimsieg",
        "p": 0.6887,
        "p_market": 0.6887,
-       "p_model": 0.6683,
+       "p_model": 0.6682,
        "fair": 1.452,
        "min_odds": 1.4665
       },
@@ -4261,7 +2728,7 @@
        "name": "Remis oder Gast",
        "p": 0.3113,
        "p_market": 0.3113,
-       "p_model": 0.3317,
+       "p_model": 0.3318,
        "fair": 3.2125,
        "min_odds": 3.2446
       }
@@ -4400,7 +2867,7 @@
     "1X2": [
      0.3592,
      0.2793,
-     0.3615
+     0.3614
     ],
     "OU": [
      0.4702,
@@ -4443,7 +2910,7 @@
        "name": "Auswärtssieg",
        "p": 0.4222,
        "p_market": 0.4222,
-       "p_model": 0.3615,
+       "p_model": 0.3614,
        "fair": 2.3685,
        "min_odds": 2.3922
       }
@@ -4460,7 +2927,7 @@
        "name": "Heim oder Remis",
        "p": 0.5778,
        "p_market": 0.5778,
-       "p_model": 0.6385,
+       "p_model": 0.6386,
        "fair": 1.7307,
        "min_odds": 1.748
       },
@@ -4617,7 +3084,7 @@
    },
    "model": {
     "1X2": [
-     0.2943,
+     0.2942,
      0.2447,
      0.461
     ],
@@ -4642,7 +3109,7 @@
        "name": "Heimsieg",
        "p": 0.2615,
        "p_market": 0.2615,
-       "p_model": 0.2943,
+       "p_model": 0.2942,
        "fair": 3.8247,
        "min_odds": 3.8629
       },
@@ -4699,7 +3166,7 @@
        "name": "Remis oder Gast",
        "p": 0.7385,
        "p_market": 0.7385,
-       "p_model": 0.7057,
+       "p_model": 0.7058,
        "fair": 1.354,
        "min_odds": 1.3676
       }
@@ -5276,11 +3743,11 @@
     "1X2": [
      0.2822,
      0.2198,
-     0.498
+     0.4979
     ],
     "OU": [
-     0.7013,
-     0.2987
+     0.7012,
+     0.2988
     ]
    },
    "expected_goals": [
@@ -5319,7 +3786,7 @@
        "name": "Auswärtssieg",
        "p": 0.4332,
        "p_market": 0.4332,
-       "p_model": 0.498,
+       "p_model": 0.4979,
        "fair": 2.3082,
        "min_odds": 2.3312
       }
@@ -5336,7 +3803,7 @@
        "name": "Heim oder Remis",
        "p": 0.5668,
        "p_market": 0.5668,
-       "p_model": 0.502,
+       "p_model": 0.5021,
        "fair": 1.7644,
        "min_odds": 1.7821
       },
@@ -5400,7 +3867,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.7118,
        "p_market": 0.7118,
-       "p_model": 0.7013,
+       "p_model": 0.7012,
        "fair": 1.4049,
        "min_odds": 1.433
       },
@@ -5410,7 +3877,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.2882,
        "p_market": 0.2882,
-       "p_model": 0.2987,
+       "p_model": 0.2988,
        "fair": 3.4698,
        "min_odds": 3.5392
       }
@@ -5495,7 +3962,7 @@
     "1X2": [
      0.322,
      0.2852,
-     0.3929
+     0.3928
     ],
     "OU": [
      0.4436,
@@ -5538,7 +4005,7 @@
        "name": "Auswärtssieg",
        "p": 0.4271,
        "p_market": 0.4271,
-       "p_model": 0.3929,
+       "p_model": 0.3928,
        "fair": 2.3416,
        "min_odds": 2.365
       }
@@ -5555,7 +4022,7 @@
        "name": "Heim oder Remis",
        "p": 0.5729,
        "p_market": 0.5729,
-       "p_model": 0.6071,
+       "p_model": 0.6072,
        "fair": 1.7454,
        "min_odds": 1.7628
       },
@@ -5931,7 +4398,7 @@
    },
    "model": {
     "1X2": [
-     0.4924,
+     0.4923,
      0.2493,
      0.2584
     ],
@@ -5956,7 +4423,7 @@
        "name": "Heimsieg",
        "p": 0.514,
        "p_market": 0.514,
-       "p_model": 0.4924,
+       "p_model": 0.4923,
        "fair": 1.9456,
        "min_odds": 1.965
       },
@@ -6013,7 +4480,7 @@
        "name": "Remis oder Gast",
        "p": 0.486,
        "p_market": 0.486,
-       "p_model": 0.5076,
+       "p_model": 0.5077,
        "fair": 2.0576,
        "min_odds": 2.0782
       }
@@ -6152,7 +4619,7 @@
     "1X2": [
      0.6313,
      0.2031,
-     0.1656
+     0.1657
     ],
     "OU": [
      0.6368,
@@ -6195,7 +4662,7 @@
        "name": "Auswärtssieg",
        "p": 0.1344,
        "p_market": 0.1344,
-       "p_model": 0.1656,
+       "p_model": 0.1657,
        "fair": 7.438,
        "min_odds": 7.5124
       }
@@ -6212,7 +4679,7 @@
        "name": "Heim oder Remis",
        "p": 0.8656,
        "p_market": 0.8656,
-       "p_model": 0.8344,
+       "p_model": 0.8343,
        "fair": 1.1553,
        "min_odds": 1.1669
       },
@@ -6371,7 +4838,7 @@
     "1X2": [
      0.5716,
      0.244,
-     0.1844
+     0.1845
     ],
     "OU": [
      0.4975,
@@ -6414,7 +4881,7 @@
        "name": "Auswärtssieg",
        "p": 0.1344,
        "p_market": 0.1344,
-       "p_model": 0.1844,
+       "p_model": 0.1845,
        "fair": 7.438,
        "min_odds": 7.5124
       }
@@ -6431,7 +4898,7 @@
        "name": "Heim oder Remis",
        "p": 0.8656,
        "p_market": 0.8656,
-       "p_model": 0.8156,
+       "p_model": 0.8155,
        "fair": 1.1553,
        "min_odds": 1.1669
       },
@@ -7206,7 +5673,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5765,
        "p_market": 0.5765,
-       "p_model": 0.5314,
+       "p_model": 0.5315,
        "fair": 1.7345,
        "min_odds": 1.7866
       },
@@ -7216,7 +5683,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4235,
        "p_market": 0.4235,
-       "p_model": 0.4686,
+       "p_model": 0.4685,
        "fair": 2.3614,
        "min_odds": 2.4323
       }
@@ -7250,8 +5717,8 @@
      0.3412
     ],
     "OU": [
-     0.4792,
-     0.5208
+     0.4793,
+     0.5207
     ]
    },
    "expected_goals": [
@@ -7371,7 +5838,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.528,
        "p_market": 0.528,
-       "p_model": 0.4792,
+       "p_model": 0.4793,
        "fair": 1.8941,
        "min_odds": 1.932
       },
@@ -7381,7 +5848,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.472,
        "p_market": 0.472,
-       "p_model": 0.5208,
+       "p_model": 0.5207,
        "fair": 2.1185,
        "min_odds": 2.1609
       }
@@ -7469,8 +5936,8 @@
      0.2147
     ],
     "OU": [
-     0.7086,
-     0.2914
+     0.7085,
+     0.2915
     ]
    },
    "expected_goals": [
@@ -7577,7 +6044,7 @@
     "1X2": [
      0.5226,
      0.2313,
-     0.246
+     0.2461
     ],
     "OU": [
      0.6208,
@@ -7620,7 +6087,7 @@
        "name": "Auswärtssieg",
        "p": 0.2664,
        "p_market": 0.2664,
-       "p_model": 0.246,
+       "p_model": 0.2461,
        "fair": 3.7539,
        "min_odds": 3.7915
       }
@@ -7637,7 +6104,7 @@
        "name": "Heim oder Remis",
        "p": 0.7336,
        "p_market": 0.7336,
-       "p_model": 0.754,
+       "p_model": 0.7539,
        "fair": 1.3631,
        "min_odds": 1.3767
       },
@@ -7907,11 +6374,11 @@
     "1X2": [
      0.5861,
      0.2127,
-     0.2012
+     0.2013
     ],
     "OU": [
-     0.6511,
-     0.3489
+     0.651,
+     0.349
     ]
    },
    "expected_goals": [
@@ -7950,7 +6417,7 @@
        "name": "Auswärtssieg",
        "p": 0.1947,
        "p_market": 0.1947,
-       "p_model": 0.2012,
+       "p_model": 0.2013,
        "fair": 5.1356,
        "min_odds": 5.187
       }
@@ -7967,7 +6434,7 @@
        "name": "Heim oder Remis",
        "p": 0.8053,
        "p_market": 0.8053,
-       "p_model": 0.7988,
+       "p_model": 0.7987,
        "fair": 1.2418,
        "min_odds": 1.2542
       },
@@ -8031,7 +6498,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.6746,
        "p_market": 0.6746,
-       "p_model": 0.6511,
+       "p_model": 0.651,
        "fair": 1.4824,
        "min_odds": 1.5121
       },
@@ -8041,7 +6508,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.3254,
        "p_market": 0.3254,
-       "p_model": 0.3489,
+       "p_model": 0.349,
        "fair": 3.0729,
        "min_odds": 3.1343
       }
@@ -8129,8 +6596,8 @@
      0.8523
     ],
     "OU": [
-     0.8096,
-     0.1904
+     0.8095,
+     0.1905
     ]
    },
    "expected_goals": [
@@ -8250,7 +6717,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.8098,
        "p_market": 0.8098,
-       "p_model": 0.8096,
+       "p_model": 0.8095,
        "fair": 1.2348,
        "min_odds": 1.2595
       },
@@ -8260,7 +6727,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.1902,
        "p_market": 0.1902,
-       "p_model": 0.1904,
+       "p_model": 0.1905,
        "fair": 5.2589,
        "min_odds": 5.3641
       }
@@ -8277,7 +6744,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.6359,
        "p_market": 0.6359,
-       "p_model": 0.6328,
+       "p_model": 0.6327,
        "fair": 1.5726,
        "min_odds": 1.6198
       },
@@ -8287,7 +6754,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.3641,
        "p_market": 0.3641,
-       "p_model": 0.3672,
+       "p_model": 0.3673,
        "fair": 2.7463,
        "min_odds": 2.8287
       }
@@ -8661,7 +7128,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.8662,
        "p_market": 0.8662,
-       "p_model": 0.8472,
+       "p_model": 0.8471,
        "fair": 1.1545,
        "min_odds": 1.1891
       },
@@ -8671,7 +7138,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.1338,
        "p_market": 0.1338,
-       "p_model": 0.1528,
+       "p_model": 0.1529,
        "fair": 7.4739,
        "min_odds": 7.6981
       }
@@ -8894,7 +7361,7 @@
     "1X2": [
      0.2267,
      0.2354,
-     0.538
+     0.5379
     ],
     "OU": [
      0.584,
@@ -8937,7 +7404,7 @@
        "name": "Auswärtssieg",
        "p": 0.5039,
        "p_market": 0.5039,
-       "p_model": 0.538,
+       "p_model": 0.5379,
        "fair": 1.9846,
        "min_odds": 2.0045
       }
@@ -8954,7 +7421,7 @@
        "name": "Heim oder Remis",
        "p": 0.4961,
        "p_market": 0.4961,
-       "p_model": 0.462,
+       "p_model": 0.4621,
        "fair": 2.0156,
        "min_odds": 2.0358
       },
@@ -9111,7 +7578,7 @@
    },
    "model": {
     "1X2": [
-     0.5424,
+     0.5423,
      0.2461,
      0.2115
     ],
@@ -9136,7 +7603,7 @@
        "name": "Heimsieg",
        "p": 0.5534,
        "p_market": 0.5534,
-       "p_model": 0.5424,
+       "p_model": 0.5423,
        "fair": 1.8069,
        "min_odds": 1.8249
       },
@@ -9193,7 +7660,7 @@
        "name": "Remis oder Gast",
        "p": 0.4466,
        "p_market": 0.4466,
-       "p_model": 0.4576,
+       "p_model": 0.4577,
        "fair": 2.2394,
        "min_odds": 2.2618
       }
@@ -9335,8 +7802,8 @@
      0.3885
     ],
     "OU": [
-     0.5263,
-     0.4737
+     0.5262,
+     0.4738
     ]
    },
    "expected_goals": [
@@ -9456,7 +7923,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.5078,
        "p_market": 0.5078,
-       "p_model": 0.5263,
+       "p_model": 0.5262,
        "fair": 1.9693,
        "min_odds": 2.0087
       },
@@ -9466,7 +7933,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.4922,
        "p_market": 0.4922,
-       "p_model": 0.4737,
+       "p_model": 0.4738,
        "fair": 2.0316,
        "min_odds": 2.0723
       }
@@ -9549,13 +8016,13 @@
    },
    "model": {
     "1X2": [
-     0.3234,
+     0.3235,
      0.2481,
-     0.4285
+     0.4284
     ],
     "OU": [
-     0.5957,
-     0.4043
+     0.5956,
+     0.4044
     ]
    },
    "expected_goals": [
@@ -9574,7 +8041,7 @@
        "name": "Heimsieg",
        "p": 0.4129,
        "p_market": 0.4129,
-       "p_model": 0.3234,
+       "p_model": 0.3235,
        "fair": 2.422,
        "min_odds": 2.4462
       },
@@ -9594,7 +8061,7 @@
        "name": "Auswärtssieg",
        "p": 0.3241,
        "p_market": 0.3241,
-       "p_model": 0.4285,
+       "p_model": 0.4284,
        "fair": 3.0856,
        "min_odds": 3.1164
       }
@@ -9611,7 +8078,7 @@
        "name": "Heim oder Remis",
        "p": 0.6759,
        "p_market": 0.6759,
-       "p_model": 0.5715,
+       "p_model": 0.5716,
        "fair": 1.4795,
        "min_odds": 1.4943
       },
@@ -9631,7 +8098,7 @@
        "name": "Remis oder Gast",
        "p": 0.5871,
        "p_market": 0.5871,
-       "p_model": 0.6766,
+       "p_model": 0.6765,
        "fair": 1.7033,
        "min_odds": 1.7203
       }
@@ -9675,7 +8142,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.5827,
        "p_market": 0.5827,
-       "p_model": 0.5957,
+       "p_model": 0.5956,
        "fair": 1.7161,
        "min_odds": 1.7505
       },
@@ -9685,7 +8152,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.4173,
        "p_market": 0.4173,
-       "p_model": 0.4043,
+       "p_model": 0.4044,
        "fair": 2.3964,
        "min_odds": 2.4443
       }
@@ -9729,7 +8196,7 @@
        "name": "Beide Teams treffen",
        "p": 0.6168,
        "p_market": 0.6168,
-       "p_model": 0.6204,
+       "p_model": 0.6203,
        "fair": 1.6214,
        "min_odds": 1.67
       },
@@ -9739,7 +8206,7 @@
        "name": "Nicht beide treffen",
        "p": 0.3832,
        "p_market": 0.3832,
-       "p_model": 0.3796,
+       "p_model": 0.3797,
        "fair": 2.6093,
        "min_odds": 2.6876
       }
@@ -9948,7 +8415,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5069,
        "p_market": 0.5069,
-       "p_model": 0.4442,
+       "p_model": 0.4443,
        "fair": 1.9727,
        "min_odds": 2.0319
       },
@@ -9958,7 +8425,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4931,
        "p_market": 0.4931,
-       "p_model": 0.5558,
+       "p_model": 0.5557,
        "fair": 2.0281,
        "min_odds": 2.0889
       }
@@ -10211,8 +8678,8 @@
      0.1627
     ],
     "OU": [
-     0.8016,
-     0.1984
+     0.8015,
+     0.1985
     ]
    },
    "expected_goals": [
@@ -10332,7 +8799,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.7547,
        "p_market": 0.7547,
-       "p_model": 0.8016,
+       "p_model": 0.8015,
        "fair": 1.325,
        "min_odds": 1.3515
       },
@@ -10342,7 +8809,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.2453,
        "p_market": 0.2453,
-       "p_model": 0.1984,
+       "p_model": 0.1985,
        "fair": 4.0767,
        "min_odds": 4.1582
       }
@@ -10359,7 +8826,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.5553,
        "p_market": 0.5553,
-       "p_model": 0.6213,
+       "p_model": 0.6212,
        "fair": 1.8009,
        "min_odds": 1.8549
       },
@@ -10369,7 +8836,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.4447,
        "p_market": 0.4447,
-       "p_model": 0.3787,
+       "p_model": 0.3788,
        "fair": 2.2486,
        "min_odds": 2.316
       }
@@ -10386,7 +8853,7 @@
        "name": "Beide Teams treffen",
        "p": 0.6786,
        "p_market": 0.6786,
-       "p_model": 0.718,
+       "p_model": 0.7179,
        "fair": 1.4735,
        "min_odds": 1.5177
       },
@@ -10396,7 +8863,7 @@
        "name": "Nicht beide treffen",
        "p": 0.3214,
        "p_market": 0.3214,
-       "p_model": 0.282,
+       "p_model": 0.2821,
        "fair": 3.1119,
        "min_odds": 3.2052
       }
@@ -10426,7 +8893,7 @@
    "model": {
     "1X2": [
      0.7872,
-     0.1248,
+     0.1249,
      0.088
     ],
     "OU": [
@@ -10460,7 +8927,7 @@
        "name": "Unentschieden",
        "p": 0.0745,
        "p_market": 0.0745,
-       "p_model": 0.1248,
+       "p_model": 0.1249,
        "fair": 13.4317,
        "min_odds": 13.566
       },
@@ -10497,7 +8964,7 @@
        "name": "Kein Remis",
        "p": 0.9255,
        "p_market": 0.9255,
-       "p_model": 0.8752,
+       "p_model": 0.8751,
        "fair": 1.0804,
        "min_odds": 1.0912
       },
@@ -10646,7 +9113,7 @@
     "1X2": [
      0.3122,
      0.2594,
-     0.4284
+     0.4283
     ],
     "OU": [
      0.5429,
@@ -10689,7 +9156,7 @@
        "name": "Auswärtssieg",
        "p": 0.4826,
        "p_market": 0.4826,
-       "p_model": 0.4284,
+       "p_model": 0.4283,
        "fair": 2.0721,
        "min_odds": 2.0929
       }
@@ -10706,7 +9173,7 @@
        "name": "Heim oder Remis",
        "p": 0.5174,
        "p_market": 0.5174,
-       "p_model": 0.5716,
+       "p_model": 0.5717,
        "fair": 1.9327,
        "min_odds": 1.952
       },
@@ -11016,7 +9483,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.4218,
        "p_market": 0.4218,
-       "p_model": 0.3974,
+       "p_model": 0.3973,
        "fair": 2.3709,
        "min_odds": 2.442
       },
@@ -11026,7 +9493,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.5782,
        "p_market": 0.5782,
-       "p_model": 0.6026,
+       "p_model": 0.6027,
        "fair": 1.7294,
        "min_odds": 1.7813
       }
@@ -11082,7 +9549,7 @@
    },
    "model": {
     "1X2": [
-     0.2907,
+     0.2908,
      0.2266,
      0.4827
     ],
@@ -11107,7 +9574,7 @@
        "name": "Heimsieg",
        "p": 0.2652,
        "p_market": 0.2652,
-       "p_model": 0.2907,
+       "p_model": 0.2908,
        "fair": 3.7704,
        "min_odds": 3.8081
       },
@@ -11164,7 +9631,7 @@
        "name": "Remis oder Gast",
        "p": 0.7348,
        "p_market": 0.7348,
-       "p_model": 0.7093,
+       "p_model": 0.7092,
        "fair": 1.361,
        "min_odds": 1.3746
       }
@@ -11181,7 +9648,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.8594,
        "p_market": 0.8594,
-       "p_model": 0.8671,
+       "p_model": 0.867,
        "fair": 1.1636,
        "min_odds": 1.1985
       },
@@ -11191,7 +9658,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.1406,
        "p_market": 0.1406,
-       "p_model": 0.1329,
+       "p_model": 0.133,
        "fair": 7.1118,
        "min_odds": 7.3252
       }
@@ -11235,7 +9702,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.4355,
        "p_market": 0.4355,
-       "p_model": 0.4601,
+       "p_model": 0.46,
        "fair": 2.2963,
        "min_odds": 2.3651
       },
@@ -11245,7 +9712,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.5645,
        "p_market": 0.5645,
-       "p_model": 0.5399,
+       "p_model": 0.54,
        "fair": 1.7714,
        "min_odds": 1.8246
       }
@@ -11303,7 +9770,7 @@
     "1X2": [
      0.3509,
      0.2852,
-     0.364
+     0.3639
     ],
     "OU": [
      0.4472,
@@ -11346,7 +9813,7 @@
        "name": "Auswärtssieg",
        "p": 0.4808,
        "p_market": 0.4808,
-       "p_model": 0.364,
+       "p_model": 0.3639,
        "fair": 2.0799,
        "min_odds": 2.1007
       }
@@ -11363,7 +9830,7 @@
        "name": "Heim oder Remis",
        "p": 0.5192,
        "p_market": 0.5192,
-       "p_model": 0.636,
+       "p_model": 0.6361,
        "fair": 1.926,
        "min_odds": 1.9452
       },
@@ -11400,7 +9867,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.7883,
        "p_market": 0.7883,
-       "p_model": 0.7119,
+       "p_model": 0.712,
        "fair": 1.2685,
        "min_odds": 1.3065
       },
@@ -11410,7 +9877,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.2117,
        "p_market": 0.2117,
-       "p_model": 0.2881,
+       "p_model": 0.288,
        "fair": 4.7245,
        "min_odds": 4.8662
       }
@@ -12290,7 +10757,7 @@
     "1X2": [
      0.553,
      0.2585,
-     0.1884
+     0.1885
     ],
     "OU": [
      0.4495,
@@ -12333,7 +10800,7 @@
        "name": "Auswärtssieg",
        "p": 0.1644,
        "p_market": 0.1644,
-       "p_model": 0.1884,
+       "p_model": 0.1885,
        "fair": 6.0825,
        "min_odds": 6.1433
       }
@@ -12350,7 +10817,7 @@
        "name": "Heim oder Remis",
        "p": 0.8356,
        "p_market": 0.8356,
-       "p_model": 0.8116,
+       "p_model": 0.8115,
        "fair": 1.1968,
        "min_odds": 1.2087
       },
@@ -12468,7 +10935,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5191,
        "p_market": 0.5191,
-       "p_model": 0.4645,
+       "p_model": 0.4646,
        "fair": 1.9265,
        "min_odds": 1.9843
       },
@@ -12478,7 +10945,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4809,
        "p_market": 0.4809,
-       "p_model": 0.5355,
+       "p_model": 0.5354,
        "fair": 2.0794,
        "min_odds": 2.1418
       }
@@ -13165,12 +11632,12 @@
    "model": {
     "1X2": [
      0.3078,
-     0.3217,
-     0.3706
+     0.3216,
+     0.3705
     ],
     "OU": [
-     0.322,
-     0.678
+     0.3221,
+     0.6779
     ]
    },
    "expected_goals": [
@@ -13199,7 +11666,7 @@
        "name": "Unentschieden",
        "p": 0.3041,
        "p_market": 0.3041,
-       "p_model": 0.3217,
+       "p_model": 0.3216,
        "fair": 3.2883,
        "min_odds": 3.3212
       },
@@ -13209,7 +11676,7 @@
        "name": "Auswärtssieg",
        "p": 0.387,
        "p_market": 0.387,
-       "p_model": 0.3706,
+       "p_model": 0.3705,
        "fair": 2.5841,
        "min_odds": 2.6099
       }
@@ -13226,7 +11693,7 @@
        "name": "Heim oder Remis",
        "p": 0.613,
        "p_market": 0.613,
-       "p_model": 0.6294,
+       "p_model": 0.6295,
        "fair": 1.6313,
        "min_odds": 1.6476
       },
@@ -13236,7 +11703,7 @@
        "name": "Kein Remis",
        "p": 0.6959,
        "p_market": 0.6959,
-       "p_model": 0.6783,
+       "p_model": 0.6784,
        "fair": 1.437,
        "min_odds": 1.4514
       },
@@ -13290,7 +11757,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.4047,
        "p_market": 0.4047,
-       "p_model": 0.322,
+       "p_model": 0.3221,
        "fair": 2.4708,
        "min_odds": 2.5202
       },
@@ -13300,7 +11767,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.5953,
        "p_market": 0.5953,
-       "p_model": 0.678,
+       "p_model": 0.6779,
        "fair": 1.6799,
        "min_odds": 1.7135
       }
@@ -13317,7 +11784,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.2026,
        "p_market": 0.2026,
-       "p_model": 0.142,
+       "p_model": 0.1421,
        "fair": 4.9359,
        "min_odds": 5.084
       },
@@ -13327,7 +11794,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.7974,
        "p_market": 0.7974,
-       "p_model": 0.858,
+       "p_model": 0.8579,
        "fair": 1.2541,
        "min_odds": 1.2917
       }
@@ -13563,7 +12030,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5232,
        "p_market": 0.5232,
-       "p_model": 0.5741,
+       "p_model": 0.5742,
        "fair": 1.9112,
        "min_odds": 1.9685
       },
@@ -13573,7 +12040,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4768,
        "p_market": 0.4768,
-       "p_model": 0.4259,
+       "p_model": 0.4258,
        "fair": 2.0975,
        "min_odds": 2.1604
       }
@@ -13701,7 +12168,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.8007,
        "p_market": 0.8007,
-       "p_model": 0.8004,
+       "p_model": 0.8005,
        "fair": 1.249,
        "min_odds": 1.2864
       },
@@ -13711,7 +12178,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.1993,
        "p_market": 0.1993,
-       "p_model": 0.1996,
+       "p_model": 0.1995,
        "fair": 5.0168,
        "min_odds": 5.1673
       }
@@ -13823,7 +12290,7 @@
     "1X2": [
      0.3383,
      0.2736,
-     0.3881
+     0.388
     ],
     "OU": [
      0.4912,
@@ -13866,7 +12333,7 @@
        "name": "Auswärtssieg",
        "p": 0.4471,
        "p_market": 0.4471,
-       "p_model": 0.3881,
+       "p_model": 0.388,
        "fair": 2.2365,
        "min_odds": 2.2589
       }
@@ -13883,7 +12350,7 @@
        "name": "Heim oder Remis",
        "p": 0.5529,
        "p_market": 0.5529,
-       "p_model": 0.6119,
+       "p_model": 0.612,
        "fair": 1.8087,
        "min_odds": 1.8268
       },
@@ -14040,7 +12507,7 @@
    },
    "model": {
     "1X2": [
-     0.5831,
+     0.583,
      0.1972,
      0.2198
     ],
@@ -14065,7 +12532,7 @@
        "name": "Heimsieg",
        "p": 0.6297,
        "p_market": 0.6297,
-       "p_model": 0.5831,
+       "p_model": 0.583,
        "fair": 1.588,
        "min_odds": 1.6038
       },
@@ -14122,7 +12589,7 @@
        "name": "Remis oder Gast",
        "p": 0.3703,
        "p_market": 0.3703,
-       "p_model": 0.4169,
+       "p_model": 0.417,
        "fair": 2.7008,
        "min_odds": 2.7278
       }
@@ -14153,11 +12620,11 @@
     "1X2": [
      0.5448,
      0.2422,
-     0.2129
+     0.213
     ],
     "OU": [
-     0.5401,
-     0.4599
+     0.5402,
+     0.4598
     ]
    },
    "expected_goals": [
@@ -14196,7 +12663,7 @@
        "name": "Auswärtssieg",
        "p": 0.1935,
        "p_market": 0.1935,
-       "p_model": 0.2129,
+       "p_model": 0.213,
        "fair": 5.1687,
        "min_odds": 5.2204
       }
@@ -14213,7 +12680,7 @@
        "name": "Heim oder Remis",
        "p": 0.8065,
        "p_market": 0.8065,
-       "p_model": 0.7871,
+       "p_model": 0.787,
        "fair": 1.2399,
        "min_odds": 1.2523
       },
@@ -14481,7 +12948,7 @@
    },
    "model": {
     "1X2": [
-     0.4322,
+     0.4323,
      0.2284,
      0.3393
     ],
@@ -14506,7 +12973,7 @@
        "name": "Heimsieg",
        "p": 0.3991,
        "p_market": 0.3991,
-       "p_model": 0.4322,
+       "p_model": 0.4323,
        "fair": 2.5059,
        "min_odds": 2.531
       },
@@ -14563,7 +13030,7 @@
        "name": "Remis oder Gast",
        "p": 0.6009,
        "p_market": 0.6009,
-       "p_model": 0.5678,
+       "p_model": 0.5677,
        "fair": 1.664,
        "min_odds": 1.6807
       }
@@ -14634,7 +13101,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.3711,
        "p_market": 0.3711,
-       "p_model": 0.4756,
+       "p_model": 0.4755,
        "fair": 2.6946,
        "min_odds": 2.7754
       },
@@ -14644,7 +13111,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.6289,
        "p_market": 0.6289,
-       "p_model": 0.5244,
+       "p_model": 0.5245,
        "fair": 1.5901,
        "min_odds": 1.6378
       }
@@ -14700,9 +13167,9 @@
    },
    "model": {
     "1X2": [
-     0.1627,
+     0.1628,
      0.1794,
-     0.6579
+     0.6578
     ],
     "OU": [
      0.7385,
@@ -14725,7 +13192,7 @@
        "name": "Heimsieg",
        "p": 0.2419,
        "p_market": 0.2419,
-       "p_model": 0.1627,
+       "p_model": 0.1628,
        "fair": 4.1341,
        "min_odds": 4.1754
       },
@@ -14745,7 +13212,7 @@
        "name": "Auswärtssieg",
        "p": 0.5328,
        "p_market": 0.5328,
-       "p_model": 0.6579,
+       "p_model": 0.6578,
        "fair": 1.8769,
        "min_odds": 1.8956
       }
@@ -14762,7 +13229,7 @@
        "name": "Heim oder Remis",
        "p": 0.4672,
        "p_market": 0.4672,
-       "p_model": 0.3421,
+       "p_model": 0.3422,
        "fair": 2.1404,
        "min_odds": 2.1618
       },
@@ -14782,7 +13249,7 @@
        "name": "Remis oder Gast",
        "p": 0.7581,
        "p_market": 0.7581,
-       "p_model": 0.8373,
+       "p_model": 0.8372,
        "fair": 1.3191,
        "min_odds": 1.3323
       }
@@ -14919,13 +13386,13 @@
    },
    "model": {
     "1X2": [
-     0.3248,
+     0.3249,
      0.2413,
-     0.4339
+     0.4338
     ],
     "OU": [
-     0.6266,
-     0.3734
+     0.6265,
+     0.3735
     ]
    },
    "expected_goals": [
@@ -14944,7 +13411,7 @@
        "name": "Heimsieg",
        "p": 0.2465,
        "p_market": 0.2465,
-       "p_model": 0.3248,
+       "p_model": 0.3249,
        "fair": 4.056,
        "min_odds": 4.0966
       },
@@ -14964,7 +13431,7 @@
        "name": "Auswärtssieg",
        "p": 0.4867,
        "p_market": 0.4867,
-       "p_model": 0.4339,
+       "p_model": 0.4338,
        "fair": 2.0546,
        "min_odds": 2.0752
       }
@@ -14981,7 +13448,7 @@
        "name": "Heim oder Remis",
        "p": 0.5133,
        "p_market": 0.5133,
-       "p_model": 0.5661,
+       "p_model": 0.5662,
        "fair": 1.9482,
        "min_odds": 1.9677
       },
@@ -15001,7 +13468,7 @@
        "name": "Remis oder Gast",
        "p": 0.7535,
        "p_market": 0.7535,
-       "p_model": 0.6752,
+       "p_model": 0.6751,
        "fair": 1.3272,
        "min_odds": 1.3405
       }
@@ -15045,7 +13512,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.5894,
        "p_market": 0.5894,
-       "p_model": 0.6266,
+       "p_model": 0.6265,
        "fair": 1.6965,
        "min_odds": 1.7304
       },
@@ -15055,7 +13522,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.4106,
        "p_market": 0.4106,
-       "p_model": 0.3734,
+       "p_model": 0.3735,
        "fair": 2.4357,
        "min_odds": 2.4844
       }
@@ -15072,7 +13539,7 @@
        "name": "Über 3.5 Tore",
        "p": 0.3608,
        "p_market": 0.3608,
-       "p_model": 0.4044,
+       "p_model": 0.4043,
        "fair": 2.7718,
        "min_odds": 2.8549
       },
@@ -15082,7 +13549,7 @@
        "name": "Unter 3.5 Tore",
        "p": 0.6392,
        "p_market": 0.6392,
-       "p_model": 0.5956,
+       "p_model": 0.5957,
        "fair": 1.5644,
        "min_odds": 1.6113
       }
@@ -15099,7 +13566,7 @@
        "name": "Beide Teams treffen",
        "p": 0.6039,
        "p_market": 0.6039,
-       "p_model": 0.6438,
+       "p_model": 0.6437,
        "fair": 1.6559,
        "min_odds": 1.7056
       },
@@ -15109,7 +13576,7 @@
        "name": "Nicht beide treffen",
        "p": 0.3961,
        "p_market": 0.3961,
-       "p_model": 0.3562,
+       "p_model": 0.3563,
        "fair": 2.5246,
        "min_odds": 2.6003
       }
@@ -15140,7 +13607,7 @@
     "1X2": [
      0.2971,
      0.2893,
-     0.4137
+     0.4136
     ],
     "OU": [
      0.422,
@@ -15183,7 +13650,7 @@
        "name": "Auswärtssieg",
        "p": 0.6111,
        "p_market": 0.6111,
-       "p_model": 0.4137,
+       "p_model": 0.4136,
        "fair": 1.6364,
        "min_odds": 1.6527
       }
@@ -15200,7 +13667,7 @@
        "name": "Heim oder Remis",
        "p": 0.3889,
        "p_market": 0.3889,
-       "p_model": 0.5863,
+       "p_model": 0.5864,
        "fair": 2.5714,
        "min_odds": 2.5971
       },
@@ -15318,7 +13785,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5294,
        "p_market": 0.5294,
-       "p_model": 0.4837,
+       "p_model": 0.4838,
        "fair": 1.889,
        "min_odds": 1.9457
       },
@@ -15328,7 +13795,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4706,
        "p_market": 0.4706,
-       "p_model": 0.5163,
+       "p_model": 0.5162,
        "fair": 2.1248,
        "min_odds": 2.1886
       }
@@ -15359,7 +13826,7 @@
     "1X2": [
      0.5191,
      0.2713,
-     0.2096
+     0.2097
     ],
     "OU": [
      0.4284,
@@ -15402,7 +13869,7 @@
        "name": "Auswärtssieg",
        "p": 0.1531,
        "p_market": 0.1531,
-       "p_model": 0.2096,
+       "p_model": 0.2097,
        "fair": 6.5297,
        "min_odds": 6.5949
       }
@@ -15419,7 +13886,7 @@
        "name": "Heim oder Remis",
        "p": 0.8469,
        "p_market": 0.8469,
-       "p_model": 0.7904,
+       "p_model": 0.7903,
        "fair": 1.1808,
        "min_odds": 1.1927
       },
@@ -15456,7 +13923,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.7803,
        "p_market": 0.7803,
-       "p_model": 0.696,
+       "p_model": 0.6961,
        "fair": 1.2816,
        "min_odds": 1.32
       },
@@ -15466,7 +13933,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.2197,
        "p_market": 0.2197,
-       "p_model": 0.304,
+       "p_model": 0.3039,
        "fair": 4.5516,
        "min_odds": 4.6882
       }
@@ -15537,7 +14004,7 @@
        "name": "Beide Teams treffen",
        "p": 0.5055,
        "p_market": 0.5055,
-       "p_model": 0.4607,
+       "p_model": 0.4608,
        "fair": 1.9781,
        "min_odds": 2.0375
       },
@@ -15547,7 +14014,7 @@
        "name": "Nicht beide treffen",
        "p": 0.4945,
        "p_market": 0.4945,
-       "p_model": 0.5393,
+       "p_model": 0.5392,
        "fair": 2.0224,
        "min_odds": 2.083
       }
@@ -16014,7 +14481,7 @@
    },
    "model": {
     "1X2": [
-     0.662,
+     0.6619,
      0.1763,
      0.1617
     ],
@@ -16039,7 +14506,7 @@
        "name": "Heimsieg",
        "p": 0.7206,
        "p_market": 0.7206,
-       "p_model": 0.662,
+       "p_model": 0.6619,
        "fair": 1.3877,
        "min_odds": 1.4016
       },
@@ -16096,7 +14563,7 @@
        "name": "Remis oder Gast",
        "p": 0.2794,
        "p_market": 0.2794,
-       "p_model": 0.338,
+       "p_model": 0.3381,
        "fair": 3.579,
        "min_odds": 3.6148
       }
@@ -16113,7 +14580,7 @@
        "name": "Über 1.5 Tore",
        "p": 0.9162,
        "p_market": 0.9162,
-       "p_model": 0.9062,
+       "p_model": 0.9061,
        "fair": 1.0915,
        "min_odds": 1.1243
       },
@@ -16123,7 +14590,7 @@
        "name": "Unter 1.5 Tore",
        "p": 0.0838,
        "p_market": 0.0838,
-       "p_model": 0.0938,
+       "p_model": 0.0939,
        "fair": 11.9282,
        "min_odds": 12.286
       }
@@ -16671,7 +15138,7 @@
    },
    "model": {
     "1X2": [
-     0.7423,
+     0.7422,
      0.1667,
      0.091
     ],
@@ -16696,7 +15163,7 @@
        "name": "Heimsieg",
        "p": 0.8757,
        "p_market": 0.8757,
-       "p_model": 0.7423,
+       "p_model": 0.7422,
        "fair": 1.142,
        "min_odds": 1.1534
       },
@@ -16753,7 +15220,7 @@
        "name": "Remis oder Gast",
        "p": 0.1243,
        "p_market": 0.1243,
-       "p_model": 0.2577,
+       "p_model": 0.2578,
        "fair": 8.0443,
        "min_odds": 8.1247
       }
@@ -16851,7 +15318,7 @@
        "name": "Beide Teams treffen",
        "p": 0.4404,
        "p_market": 0.4404,
-       "p_model": 0.4831,
+       "p_model": 0.4832,
        "fair": 2.2706,
        "min_odds": 2.3387
       },
@@ -16861,7 +15328,7 @@
        "name": "Nicht beide treffen",
        "p": 0.5596,
        "p_market": 0.5596,
-       "p_model": 0.5169,
+       "p_model": 0.5168,
        "fair": 1.787,
        "min_odds": 1.8406
       }
@@ -17109,9 +15576,9 @@
    },
    "model": {
     "1X2": [
-     0.6816,
+     0.6815,
      0.187,
-     0.1314
+     0.1315
     ],
     "OU": [
      0.6374,
@@ -17134,7 +15601,7 @@
        "name": "Heimsieg",
        "p": 0.6873,
        "p_market": 0.6873,
-       "p_model": 0.6816,
+       "p_model": 0.6815,
        "fair": 1.455,
        "min_odds": 1.4696
       },
@@ -17154,7 +15621,7 @@
        "name": "Auswärtssieg",
        "p": 0.1196,
        "p_market": 0.1196,
-       "p_model": 0.1314,
+       "p_model": 0.1315,
        "fair": 8.3619,
        "min_odds": 8.4455
       }
@@ -17171,7 +15638,7 @@
        "name": "Heim oder Remis",
        "p": 0.8804,
        "p_market": 0.8804,
-       "p_model": 0.8686,
+       "p_model": 0.8685,
        "fair": 1.1358,
        "min_odds": 1.1472
       },
@@ -17191,7 +15658,7 @@
        "name": "Remis oder Gast",
        "p": 0.3127,
        "p_market": 0.3127,
-       "p_model": 0.3184,
+       "p_model": 0.3185,
        "fair": 3.1977,
        "min_odds": 3.2297
       }
@@ -17330,11 +15797,11 @@
     "1X2": [
      0.4171,
      0.2846,
-     0.2983
+     0.2984
     ],
     "OU": [
-     0.4392,
-     0.5608
+     0.4393,
+     0.5607
     ]
    },
    "expected_goals": [
@@ -17373,7 +15840,7 @@
        "name": "Auswärtssieg",
        "p": 0.5418,
        "p_market": 0.5418,
-       "p_model": 0.2983,
+       "p_model": 0.2984,
        "fair": 1.8456,
        "min_odds": 1.864
       }
@@ -17390,7 +15857,7 @@
        "name": "Heim oder Remis",
        "p": 0.4582,
        "p_market": 0.4582,
-       "p_model": 0.7017,
+       "p_model": 0.7016,
        "fair": 2.1826,
        "min_odds": 2.2045
       },
@@ -17454,7 +15921,7 @@
        "name": "Über 2.5 Tore",
        "p": 0.4975,
        "p_market": 0.4975,
-       "p_model": 0.4392,
+       "p_model": 0.4393,
        "fair": 2.0102,
        "min_odds": 2.0504
       },
@@ -17464,7 +15931,7 @@
        "name": "Unter 2.5 Tore",
        "p": 0.5025,
        "p_market": 0.5025,
-       "p_model": 0.5608,
+       "p_model": 0.5607,
        "fair": 1.9899,
        "min_odds": 2.0297
       }
@@ -17547,7 +16014,7 @@
    },
    "model": {
     "1X2": [
-     0.3611,
+     0.3612,
      0.3028,
      0.3361
     ],
@@ -17572,7 +16039,7 @@
        "name": "Heimsieg",
        "p": 0.3721,
        "p_market": 0.3721,
-       "p_model": 0.3611,
+       "p_model": 0.3612,
        "fair": 2.6876,
        "min_odds": 2.7145
       },
@@ -17629,7 +16096,7 @@
        "name": "Remis oder Gast",
        "p": 0.6279,
        "p_market": 0.6279,
-       "p_model": 0.6389,
+       "p_model": 0.6388,
        "fair": 1.5926,
        "min_odds": 1.6085
       }
