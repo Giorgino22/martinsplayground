@@ -56,8 +56,19 @@ for viewers.
 
 - `hater/functions/api/feed.js` — fetches every feed (the browser can't, CORS), parses iCalendar,
   expands recurring events, converts to `Europe/Zurich`, returns ready-to-draw JSON. Cached 5 min.
-- `hater/index.html` — four views, person tabs, ‹ › + Heute, tap a day for its details.
-  Phones open in Agenda; the month grid collapses to coloured dots there.
+- `hater/index.html` — a tear-off day sheet on the left, one of four views on the right, person
+  filter, ‹ › + Heute. Clicking a day (or ← →) puts it on the sheet; up to 1000 px wide the sheet
+  is gone and a day opens as an overlay instead. Phones open in Agenda; the month grid collapses to
+  coloured dashes there. Follows the system's light/dark setting.
+- `hater/fonts/` — Abril Fatface (OFL) for the numerals, served from here.
+
+There is also an **iPhone app** (`apps/Oderkalender` in the `apple` repo) with the same look. It
+uses the same `/api/login` and `/api/feed`, so changes to those two answers affect it too.
+
+**The day sheet** shows one lane per person who has something on, and underneath *Alle frei*: the
+gaps of at least 30 minutes between 8 and 22 (or wider, if events are) where nobody shown has a timed event.
+All-day events do not count as busy there. The person filter takes several people at once; it is
+remembered by name (`cal.names`).
 
 Views: **Monat** (grid), **Woche** (time grid like a normal calendar), **Liste** (the seven days
 as cards), **Agenda** (flowing list). Liste and Agenda show the full time span (`14:00–15:30`), as
