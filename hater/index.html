@@ -8,158 +8,227 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kalender">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#dce4e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
 <style>
+  /* Ziffern wie auf dem Abreisskalender. Liegt hier im Ordner, kein fremder Server. */
+  @font-face { font-family: "Abril Fatface"; src: url("fonts/abril-fatface.woff2") format("woff2"); font-display: swap; }
+
+  /* Dieselben Farben wie in der iPhone-App (apps/Oderkalender/App/Theme.swift). */
+  :root {
+    color-scheme: light dark;
+    --wall: #dce4e8; --paper: #ffffff; --ink: #17222b; --muted: #55636d;
+    --line: #e2e8eb; --fill: #eef2f4; --red: #d22730; --on-red: #ffffff;
+    --face: "Abril Fatface", Didot, "Bodoni MT", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wall: #10161a; --paper: #1b2328; --ink: #edf2f4; --muted: #98a5ae;
+      --line: #2c373e; --fill: #263037; --red: #ff6259; --on-red: #2a0705;
+    }
+  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body {
-    margin: 0; display: flex; flex-direction: column; background: #fff; color: #111;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px;
+    margin: 0; background: var(--wall); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px;
   }
   button, select, input { font: inherit; color: inherit; }
   button { cursor: pointer; background: none; border: none; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .app { height: 100%; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; padding: 24px; }
+  .side { min-height: 0; perspective: 1400px; }
+  .right { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+  /* ---- Abreissblatt ---- */
+  .leaf { background: var(--paper); border-radius: 6px 6px 16px 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .side { position: relative; }
+  .side .leaf { height: 100%; }
+  .strip {
+    flex: none; background: var(--red); color: var(--on-red); height: 40px; padding: 0 6px;
+    display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.9rem;
+  }
+  .strip button { width: 34px; height: 30px; border-radius: 6px; font-size: 1.25rem; line-height: 1; padding: 0 0 3px; }
+  .strip button:hover { background: rgba(255,255,255,.18); }
+  /* Perforation: hier reisst das Blatt ab */
+  .perf { flex: none; height: 5px; margin-top: 6px; background: radial-gradient(circle, var(--wall) 2px, transparent 2.4px) 0 0 / 11px 5px repeat-x; }
+  .leafhead { flex: none; display: flex; align-items: center; gap: 16px; padding: 6px 20px 14px; }
+  .leafnum { font-family: var(--face); font-size: 8.4rem; line-height: 1; letter-spacing: -0.02em; }
+  .leafnum.sun { color: var(--red); }
+  .leafday b { display: block; font-size: 1.25rem; font-weight: 700; }
+  .leafday span { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+  .leafbody { flex: 1; min-height: 0; overflow: auto; padding: 0 20px 20px; }
+
+  /* Der rote Streifen bleibt hängen, nur das Blatt darunter fällt. */
+  .leaf.torn { clip-path: inset(43px -200px -200px -200px); position: absolute; inset: 0; z-index: 3; pointer-events: none; transform-origin: 0 0; animation: tear .42s cubic-bezier(.5,0,.9,.6) forwards; }
+  @keyframes tear { 25% { transform: rotate(2.5deg); opacity: 1; } 100% { transform: translateY(70%) rotate(13deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .leaf.torn { display: none; } }
+
+  /* Spuren: wer ist wann besetzt, und wann sind alle frei */
+  .lanes { padding: 10px 0 16px; border-top: 1px solid var(--line); }
+  .lane { display: grid; grid-template-columns: 78px 1fr; align-items: center; height: 22px; }
+  .lane span { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+  .track { position: relative; height: 12px; border-radius: 6px; background: var(--fill); }
+  .track i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--c); min-width: 5px; }
+  .track i.full { opacity: .35; }
+  .lane.free span { color: var(--ink); font-weight: 600; }
+  .lane.free .track { background: none; }
+  .lane.free .track i { background: var(--ink); top: 4px; bottom: 4px; }
+  .ticks { position: relative; height: 16px; margin-left: 78px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ticks em { position: absolute; font-style: normal; transform: translateX(-50%); }
+  .ticks em:first-child { transform: none; }
+  .ticks em:last-child { transform: translateX(-100%); }
+
+  .item { display: grid; grid-template-columns: 46px 4px 1fr; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .item .t { font-variant-numeric: tabular-nums; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+  .item .t small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+  .item .bar { border-radius: 2px; background: var(--c); }
+  .item .x b { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .item .x span { display: block; font-size: 0.84rem; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 
   /* ---- Kopf ---- */
-  header {
-    flex: none; border-bottom: 1px solid #e5e5e5; background: #fff;
-    padding: max(10px, env(safe-area-inset-top)) 12px 10px;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .row { display: flex; align-items: center; gap: 8px; }
-  .people { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  header { flex: none; display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .people { overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; gap: 6px; }
   .people::-webkit-scrollbar { display: none; }
+  .label { font-family: var(--face); font-weight: 400; font-size: 2.3rem; line-height: 1.1; margin: 0; white-space: nowrap; }
+  .spacer { flex: 1; }
 
   .chip {
-    flex: none; display: inline-flex; align-items: center; gap: 7px;
-    border: 1px solid #ddd; border-radius: 999px; padding: 7px 14px;
-    font-size: 0.95rem; font-weight: 600; white-space: nowrap; background: #fff;
+    flex: none; display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 13px;
+    font-size: 0.92rem; font-weight: 600; white-space: nowrap; background: var(--paper);
   }
-  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #999); flex: none; }
-  .chip.on { border-color: var(--c, #111); background: color-mix(in srgb, var(--c, #111) 12%, #fff); }
+  .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .chip.on { background: var(--ink); color: var(--paper); }
 
-  .seg { display: flex; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; flex: none; }
-  .seg button { padding: 6px 11px; font-size: 0.85rem; font-weight: 600; color: #666; white-space: nowrap; }
-  .seg button + button { border-left: 1px solid #ddd; }
-  .seg button.on { background: #111; color: #fff; }
-
-  .nav { display: flex; align-items: center; gap: 2px; }
-  .nav button, .icon { border: 1px solid #ddd; border-radius: 10px; padding: 6px 11px; font-size: 0.9rem; color: #666; }
-  .label { font-weight: 700; font-size: 1rem; color: #111; padding: 0 8px; white-space: nowrap; }
-  .spacer { flex: 1; }
+  .seg, .nav { display: flex; background: var(--paper); border-radius: 10px; padding: 3px; flex: none; }
+  .seg button, .nav button { padding: 6px 12px; font-size: 0.9rem; font-weight: 600; color: var(--muted); border-radius: 8px; white-space: nowrap; }
+  .seg button:hover, .nav button:hover { color: var(--ink); }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .icon { background: var(--paper); border-radius: 10px; padding: 9px 13px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  .icon:hover { color: var(--ink); }
   .icon.busy { opacity: 0.4; }
-  #openPlan { border-color: #111; color: #111; font-weight: 600; }
-  .stamp { font-size: 0.72rem; color: #bbb; white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-  .notes { font-size: 0.8rem; color: #b26b00; background: #fff8e6; border-radius: 8px; padding: 6px 10px; }
-  .notes b { font-weight: 700; }
+  #openPlan { background: var(--red); color: var(--on-red); }
+  .stamp { font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .notes { font-size: 0.85rem; background: var(--paper); border-left: 4px solid var(--red); border-radius: 4px; padding: 8px 12px; }
 
   /* ---- Ansicht ---- */
-  main { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; background: var(--paper); border-radius: 16px; }
   main.fit { overflow: hidden; }
-  .empty, .loading { color: #999; text-align: center; padding: 40px 20px; }
+  .empty, .loading { color: var(--muted); text-align: center; padding: 40px 20px; }
 
   /* Monat */
-  .dows { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px 12px 0; }
-  .dows div { font-size: 0.72rem; font-weight: 700; color: #999; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
-  .grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(92px, 1fr); gap: 4px; padding: 4px 12px 12px; }
+  .dows { flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 12px 0 8px; }
+  .dows div { font-size: 0.82rem; font-weight: 600; color: var(--muted); padding-left: 10px; }
+  .dows div:last-child { color: var(--red); }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
   .cell {
-    min-height: 0; border: 1px solid #eee; border-radius: 10px; padding: 4px;
+    min-height: 0; border-top: 1px solid var(--line); padding: 5px 5px 4px;
     display: flex; flex-direction: column; gap: 2px; overflow: hidden; text-align: left; align-items: stretch;
   }
-  .cell.out { background: #fafafa; border-color: #f2f2f2; }
-  .cell.out .num { color: #ccc; }
-  .num { font-size: 0.78rem; font-weight: 700; color: #666; padding: 1px 3px; flex: none; }
-  .cell.today .num { background: #111; color: #fff; border-radius: 6px; align-self: flex-start; min-width: 20px; text-align: center; }
-  .more { font-size: 0.7rem; color: #999; padding-left: 3px; }
+  .cell + .cell:not(:nth-child(7n+1)) { border-left: 1px solid var(--line); }
+  .cell:hover { background: var(--fill); }
+  .cell.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+  .cell:focus-visible { outline-offset: -2px; }
+  .num { font-family: var(--face); font-size: 1.15rem; line-height: 1.25; padding: 0 5px; flex: none; align-self: flex-start; }
+  .cell.sun .num { color: var(--red); }
+  .cell.out > * { opacity: .4; }
+  .cell.today .num, .wk-dh.today b { background: var(--red); color: var(--on-red); border-radius: 6px; }
+  .more { font-size: 0.75rem; color: var(--muted); padding-left: 5px; }
 
-  /* Termin-Chip */
+  /* Termin-Zeile */
   .ev {
-    display: flex; align-items: baseline; gap: 4px; font-size: 0.75rem; line-height: 1.25;
-    padding: 2px 4px; border-radius: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    display: flex; align-items: baseline; gap: 5px; font-size: 0.8rem; line-height: 1.25; flex: none;
+    padding: 1px 5px; border-radius: 4px; overflow: hidden; white-space: nowrap;
   }
-  .ev .d { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: none; align-self: center; }
-  .ev .tm { color: #777; font-variant-numeric: tabular-nums; flex: none; }
+  .ev .d { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; align-self: center; }
+  .ev .tm { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
   .ev .tt { overflow: hidden; text-overflow: ellipsis; }
-  .ev.all { background: color-mix(in srgb, var(--c) 16%, #fff); font-weight: 600; }
+  .ev.all { background: color-mix(in srgb, var(--c) 24%, var(--paper)); font-weight: 600; }
   .ev.all .d { display: none; }
-  .who, .loc { color: #999; font-size: 0.8rem; }
+  .who, .loc { color: var(--muted); font-weight: 400; }
 
   /* Woche als Zeitraster */
-  .wk { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 12px 10px; }
-  .wk-row { display: grid; grid-template-columns: 46px repeat(7, 1fr); }
-  .wk-head { flex: none; padding-top: 6px; }
-  .wk-dh { text-align: center; font-size: 0.75rem; font-weight: 700; color: #666; padding: 4px 0 6px; border-left: 1px solid #f2f2f2; }
-  .wk-dh.today { color: #fff; }
-  .wk-dh.today span { background: #111; border-radius: 6px; padding: 1px 6px; }
-  .wk-all { flex: none; border-top: 1px solid #eee; border-bottom: 1px solid #eee; min-height: 22px; }
-  .wk-adc { border-left: 1px solid #f2f2f2; padding: 2px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-  .wk-gut { font-size: 0.65rem; color: #bbb; text-align: right; padding-right: 5px; align-self: center; }
-  .wk-body { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .wk { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 14px 14px 0; }
+  .wk-row { display: grid; grid-template-columns: 62px repeat(7, minmax(0, 1fr)); }
+  .wk-head { flex: none; padding: 10px 0 8px; }
+  .wk-dh { font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 2px 6px; text-align: left; border-radius: 8px; }
+  .wk-dh b { font-family: var(--face); font-weight: 400; font-size: 1.5rem; color: var(--ink); padding: 0 5px; margin-left: 2px; }
+  .wk-dh.sun, .wk-dh.sun b { color: var(--red); }
+  .wk-dh.today b { color: var(--on-red); }
+  .wk-dh.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+  .wk-all { flex: none; border-top: 1px solid var(--line); min-height: 22px; }
+  .wk-adc { padding: 3px 2px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+  .wk-gut { font-size: 0.7rem; color: var(--muted); text-align: right; padding-right: 8px; align-self: center; }
+  .wk-body { flex: 1; min-height: 0; position: relative; overflow: hidden; border-top: 1px solid var(--line); }
   .wk-hours { position: relative; }
-  .wk-hours span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 0.65rem; color: #bbb; font-variant-numeric: tabular-nums; }
-  .wk-line { position: absolute; left: 46px; right: 0; border-top: 1px solid #f4f4f4; z-index: 0; }
-  .wk-col { position: relative; z-index: 1; border-left: 1px solid #f2f2f2; }
-  .wk-col.today { background: #fffdf5; }
-  .wk-now { position: absolute; left: 46px; right: 0; border-top: 2px solid #ff3b30; z-index: 2; pointer-events: none; }
+  .wk-hours span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wk-line { position: absolute; left: 62px; right: 0; border-top: 1px solid var(--line); z-index: 0; }
+  .wk-col { position: relative; z-index: 1; border-left: 1px solid var(--line); }
+  .wk-now { position: absolute; left: 62px; right: 0; border-top: 2px solid var(--red); z-index: 2; pointer-events: none; }
   .blk {
-    position: absolute; border-radius: 4px; padding: 1px 4px; overflow: hidden; cursor: pointer;
-    background: color-mix(in srgb, var(--c) 20%, #fff); border-left: 3px solid var(--c);
-    font-size: 0.68rem; line-height: 1.2; text-align: left;
+    position: absolute; border-radius: 5px; padding: 3px 6px; overflow: hidden; cursor: pointer;
+    background: color-mix(in srgb, var(--c) 26%, var(--paper)); border-left: 4px solid var(--c);
+    box-shadow: 0 0 0 1px var(--paper);
+    font-size: 0.8rem; line-height: 1.25; text-align: left; display: flex; flex-direction: column; justify-content: flex-start;
   }
-  .blk b { font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .blk i { font-style: normal; color: #666; font-variant-numeric: tabular-nums; }
+  .blk b { font-weight: 600; overflow: hidden; overflow-wrap: break-word; hyphens: auto; }
+  .blk i { font-style: normal; font-variant-numeric: tabular-nums; }
 
   /* Woche als Liste */
-  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 12px; }
-  .day { border: 1px solid #eee; border-radius: 12px; padding: 8px; min-height: 120px; }
-  .day.today { border-color: #111; }
-  .day h3 { margin: 0 0 6px; font-size: 0.8rem; color: #666; font-weight: 700; }
-  .day.today h3 { color: #111; }
-  .day .ev { font-size: 0.8rem; white-space: normal; margin-bottom: 3px; flex-wrap: wrap; }
-  /* Mit der Zeitspanne wird die Zeile laenger — Titel lieber umbrechen als abschneiden. */
-  .day .ev .tt { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .week { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .day { padding: 12px 10px; }
+  .day + .day { border-left: 1px solid var(--line); }
+  .day h3 { margin: 0 0 8px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+  .day h3 b { display: block; font-family: var(--face); font-weight: 400; font-size: 2.2rem; line-height: 1.1; color: var(--ink); }
+  .day.sun h3, .day.sun h3 b, .day.today h3, .day.today h3 b { color: var(--red); }
+  .day .item { grid-template-columns: 4px 1fr; }
+  .day .item .t { grid-column: 2; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+  .day .item .t small { display: inline; }
+  .day .item .t small::before { content: "–"; }
+  .day .item .bar { grid-column: 1; grid-row: 1 / span 2; }
+  .day .item .x { grid-column: 2; }
 
   /* Agenda */
-  .ag { padding: 4px 12px 24px; max-width: 720px; margin: 0 auto; width: 100%; }
-  .agday { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
-  .agday .when { flex: none; width: 74px; text-align: right; }
-  .agday .dnum { font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
-  .agday .dwd { font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.04em; }
-  .agday.today .dnum, .agday.today .dwd { color: #ff3b30; }
-  .agday .list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .agday .ev { font-size: 0.92rem; white-space: normal; padding: 3px 6px; }
-  .agday .ev .tt { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .ag { padding: 8px 28px 28px; max-width: 760px; width: 100%; }
+  .ag h2 { font-family: var(--face); font-weight: 400; font-size: 1.6rem; margin: 24px 0 8px; }
+  .agday { display: grid; grid-template-columns: 84px 1fr; border-top: 1px solid var(--line); }
+  .agday .when { padding: 8px 0; text-align: left; align-self: start; }
+  .agday .dnum { font-family: var(--face); font-size: 2.2rem; line-height: 1.05; }
+  .agday .dwd { font-size: 0.85rem; color: var(--muted); }
+  .agday.sun .when *, .agday.today .when * { color: var(--red); }
+  .agday .item:first-child { border-top: 0; }
 
   /* Sperrbildschirm — Zifferblock wie auf dem iPhone */
   .gate {
-    position: fixed; inset: 0; z-index: 50; background: #fff;
+    position: fixed; inset: 0; z-index: 50; background: var(--wall);
     display: flex; align-items: center; justify-content: center; padding: 20px;
     /* kein Doppeltipp-Zoom und keine Textauswahl beim schnellen Tippen */
     touch-action: manipulation;
     -webkit-user-select: none; user-select: none;
   }
   .gate.hidden { display: none; }
-  .gbox { width: 100%; max-width: 268px; text-align: center; }
-  .gbox h1 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 600; }
-  .gbox p { margin: 0 0 20px; color: #999; font-size: 0.88rem; min-height: 1.2em; }
-  .gbox p.bad { color: #ff3b30; }
+  .gbox { width: 100%; max-width: 280px; text-align: center; }
+  .gbox h1 { margin: 0 0 6px; font-family: var(--face); font-size: 2.1rem; font-weight: 400; }
+  .gbox p { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; min-height: 1.2em; }
+  .gbox p.bad { color: var(--red); }
 
   .gdots { display: flex; gap: 15px; justify-content: center; margin-bottom: 28px; height: 13px; }
-  .gdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #111; transition: background .1s; }
-  .gdots i.on { background: #111; }
+  .gdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink); transition: background .1s; }
+  .gdots i.on { background: var(--ink); }
 
   .pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 18px; justify-content: center; }
   .pad button {
-    width: 76px; height: 76px; border-radius: 50%; background: #f1f1f4; border: 0;
+    width: 76px; height: 76px; border-radius: 50%; background: var(--paper); border: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     line-height: 1; touch-action: manipulation; -webkit-user-select: none; user-select: none;
   }
   .pad button b { font-size: 1.85rem; font-weight: 400; }
-  .pad button i { font-style: normal; font-size: 0.58rem; letter-spacing: 0.12em; color: #666; margin-top: 3px; height: 0.6rem; }
-  .pad button.press { background: #d6d6db; }
+  .pad button i { font-style: normal; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 3px; height: 0.6rem; }
+  .pad button.press { background: var(--ink); color: var(--paper); }
   .pad .del { background: none; font-size: 1.4rem; }
-  .pad .del.press { background: #ececf0; }
   .pad span { width: 76px; height: 76px; }
 
   .shake { animation: shake .4s; }
@@ -168,6 +237,7 @@
     20% { transform: translateX(-9px); } 40% { transform: translateX(9px); }
     60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
   }
+  @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
 
   @media (max-height: 620px) {
     .pad { grid-template-columns: repeat(3, 62px); gap: 12px; }
@@ -176,103 +246,127 @@
   }
 
   /* Overlays */
-  .sheet { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+  .sheet { position: fixed; inset: 0; background: rgba(10,18,24,.5); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
   .sheet.hidden { display: none; }
-  .sheet .box {
-    background: #fff; width: 100%; max-width: 560px; border-radius: 16px 16px 0 0;
-    padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 86vh; overflow: auto;
-  }
-  .sheet h2 { margin: 0 0 12px; font-size: 1.05rem; }
-  .sheet .ev { font-size: 0.95rem; white-space: normal; padding: 6px; margin-bottom: 4px; }
-  .sheet .ev .tt { white-space: normal; }
-  .sheet .close { display: block; width: 100%; margin-top: 12px; border: 1px solid #ddd; border-radius: 10px; padding: 10px; color: #666; }
+  .sheet .box { background: var(--paper); width: 100%; max-width: 560px; border-radius: 16px; padding: 22px; max-height: 90vh; overflow: auto; }
+  .sheet .box.plain { padding: 0; }
+  .sheet h2 { margin: 0 0 16px; font-family: var(--face); font-weight: 400; font-size: 1.7rem; }
+  .sheet .close { display: block; width: 100%; margin-top: 12px; border-radius: 10px; padding: 11px; background: var(--fill); font-weight: 600; }
+  .sheet .plain .close { width: calc(100% - 40px); margin: 0 20px calc(20px + env(safe-area-inset-bottom)); }
 
   /* Planer */
-  .fld { margin-bottom: 10px; }
-  .fld > label { display: block; font-size: 0.78rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-  .fld select, .fld input { width: 100%; border: 1px solid #ddd; border-radius: 9px; padding: 8px 10px; background: #fff; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fld { margin-bottom: 14px; }
+  .fld label.cap, .fld > div > label, .fld > label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .fld select, .fld input { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; background: var(--fill); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .whoBox { display: flex; flex-wrap: wrap; gap: 6px; }
-  .whoBox label {
-    display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ddd;
-    border-radius: 999px; padding: 6px 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  .fld .whoBox label {
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; margin: 0;
+    padding: 6px 12px; font-size: 0.92rem; font-weight: 600; cursor: pointer; background: var(--fill);
   }
-  .whoBox label.on { border-color: var(--c, #111); background: color-mix(in srgb, var(--c, #111) 12%, #fff); }
-  .whoBox input { display: none; }
-  .whoBox .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #999); }
-  .check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #444; margin-bottom: 10px; }
+  .fld .whoBox label.on { background: var(--ink); color: var(--paper); }
+  .whoBox label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .whoBox input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .whoBox .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; margin-bottom: 14px; }
   .check input { width: auto; }
-  .go { width: 100%; background: #111; color: #fff; border-radius: 10px; padding: 11px; font-weight: 700; }
+  .go { width: 100%; background: var(--red); color: var(--on-red); border-radius: 10px; padding: 12px; font-weight: 700; }
   .go:disabled { opacity: 0.5; }
 
-  .res { margin-top: 14px; }
-  .slot { border: 1px solid #eee; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-  .slot > h4 { margin: 0 0 2px; font-size: 0.95rem; }
-  .slot > .sub { font-size: 0.8rem; color: #888; margin-bottom: 8px; }
-  .prev { border-left: 2px solid #eee; padding-left: 10px; display: flex; flex-direction: column; gap: 3px; }
-  .prev .ev { margin: 0; font-size: 0.85rem; padding: 3px 5px; }
-  .prev .new {
-    border: 1px dashed #111; border-radius: 5px; padding: 4px 6px; font-size: 0.85rem;
-    font-weight: 700; background: #f6f6f6;
-  }
-  .prev .none { font-size: 0.82rem; color: #bbb; }
+  .res { margin-top: 18px; }
+  .res > .sub { font-size: 0.88rem; color: var(--muted); }
+  .slot { display: grid; grid-template-columns: 64px 1fr; border-top: 1px solid var(--line); padding: 12px 0; margin-top: 10px; }
+  .slot > .dnum { font-family: var(--face); font-size: 2.2rem; line-height: 1.05; }
+  .slot h4 { margin: 0; font-size: 1rem; }
+  .slot .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+  .prev { display: flex; flex-direction: column; gap: 3px; }
+  .prev .ev { font-size: 0.88rem; padding: 3px 6px; white-space: normal; }
+  .prev .new { border: 1.5px solid var(--ink); border-radius: 6px; padding: 5px 8px; font-size: 0.88rem; font-weight: 700; }
+  .prev .none { font-size: 0.85rem; color: var(--muted); }
 
+  /* Schmaler Bildschirm: das Blatt links weicht, ein Tag oeffnet als Overlay. */
+  @media (max-width: 1380px) and (min-width: 1001px) {
+    .app { grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 18px; }
+    .leafnum { font-size: 7rem; }
+    header .row:not(.people) { flex-wrap: wrap; }
+    .label { flex-basis: 100%; }
+    .spacer, .stamp { display: none; }
+    .seg { margin-right: auto; }
+  }
+  @media (max-width: 1000px) {
+    .app { grid-template-columns: minmax(0, 1fr); padding: max(12px, env(safe-area-inset-top)) 12px 12px; gap: 0; }
+    .side { display: none; }
+    .sheet { align-items: flex-end; padding: 0; }
+    .sheet .box { border-radius: 16px 16px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+    .sheet .leaf { border-radius: 16px 16px 0 0; }
+    .sheet .leafbody { overflow: visible; }
+  }
   @media (max-width: 700px) {
     header .row { flex-wrap: wrap; }
-    .spacer { flex-basis: 100%; height: 0; }
-    #modes { flex: 1; }
-    /* Der Zeitstempel drueckt sonst die Modus-Tasten zusammen ("Agen…") */
-    .stamp { display: none; }
-    #modes button { flex: 1; text-align: center; padding: 6px 4px; font-size: 0.8rem; }
-    .label { flex: 1; padding: 0 4px; font-size: 0.95rem; }
+    header .people { flex-wrap: nowrap; }
+    .label { flex-basis: 100%; font-size: 1.9rem; }
+    .spacer, .stamp { display: none; }
+    #modes { order: 5; flex-basis: 100%; }
+    #modes button { flex: 1; text-align: center; padding: 7px 4px; }
+    .nav { flex: 1; }
+    .nav button { flex: 1; }
     .week { grid-template-columns: 1fr; }
-    .day { min-height: 0; }
-    .grid { grid-auto-rows: minmax(62px, 1fr); }
-    .grid .ev { padding: 0; gap: 3px; }
+    .day + .day { border-left: 0; border-top: 1px solid var(--line); }
+    .ag { padding: 4px 16px 24px; }
+    .agday { grid-template-columns: 86px 1fr; }
+    .dows div { text-align: center; padding: 0; }
+    .cell { align-items: center; padding: 5px 2px; }
+    .num { align-self: center; }
+    .grid .ev { padding: 0; }
     .grid .ev .tm, .grid .ev .tt { display: none; }
-    .grid .ev .d { display: block; width: 7px; height: 7px; }
+    .grid .ev .d, .grid .ev.all .d { display: block; width: 18px; height: 4px; border-radius: 2px; }
     .grid .ev.all { background: none; }
-    .grid .ev.all .d { display: block; }
-    .grid .cell > .ev { display: inline-block; }
     .grid .more { display: none; }
     /* Zeitraster schlank: schmale Spur, Bloecke ohne Text */
-    .wk { padding: 0 4px 6px; }
-    .wk-row { grid-template-columns: 28px repeat(7, 1fr); }
+    .wk { padding: 0 4px 6px 0; }
+    .wk-row { grid-template-columns: 28px repeat(7, minmax(0, 1fr)); }
     .wk-line, .wk-now { left: 28px; }
-    .wk-dh { font-size: 0.65rem; }
+    .wk-hours span { right: 5px; }
+    .wk-dh { padding: 2px 0; text-align: center; }
+    .wk-dh b { display: block; margin: 0 auto; width: fit-content; }
     .wk-all .wk-gut { font-size: 0; }
-    .blk { padding: 0; border-left-width: 2px; }
+    .blk { padding: 0; border-left-width: 3px; }
     .blk b, .blk i { display: none; }
-    .two { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="row people" id="people"></div>
-  <div class="row">
-    <div class="nav">
-      <button id="prev" aria-label="zurück">‹</button>
-      <button id="today">Heute</button>
-      <button id="next" aria-label="vor">›</button>
-    </div>
-    <span class="label" id="label"></span>
-    <div class="spacer"></div>
-    <div class="seg" id="modes">
-      <button data-mode="MONTH">Monat</button>
-      <button data-mode="WEEK">Woche</button>
-      <button data-mode="LIST">Liste</button>
-      <button data-mode="AGENDA">Agenda</button>
-    </div>
-    <button class="icon" id="openPlan">Planen</button>
-    <span class="stamp" id="stamp"></span>
-    <button class="icon" id="reload" title="Neu laden">↻</button>
-  </div>
-  <div class="notes" id="notes" hidden></div>
-</header>
+<div class="app">
+  <aside class="side" id="side" aria-label="Ausgewählter Tag"></aside>
 
-<main id="view"><div class="loading">Kalender werden geladen …</div></main>
+  <div class="right">
+    <header>
+      <div class="row">
+        <h1 class="label" id="label"></h1>
+        <div class="spacer"></div>
+        <span class="stamp" id="stamp"></span>
+        <div class="nav">
+          <button id="prev" aria-label="zurück">‹</button>
+          <button id="today">Heute</button>
+          <button id="next" aria-label="vor">›</button>
+        </div>
+        <div class="seg" id="modes">
+          <button data-mode="MONTH">Monat</button>
+          <button data-mode="WEEK">Woche</button>
+          <button data-mode="LIST">Liste</button>
+          <button data-mode="AGENDA">Agenda</button>
+        </div>
+        <button class="icon" id="openPlan">Planen</button>
+        <button class="icon" id="reload" title="Neu laden" aria-label="Neu laden">↻</button>
+      </div>
+      <div class="row people" id="people"></div>
+      <div class="notes" id="notes" hidden></div>
+    </header>
+
+    <main id="view"><div class="loading">Kalender werden geladen …</div></main>
+  </div>
+</div>
 
 <div class="gate hidden" id="gate">
   <div class="gbox">
@@ -284,9 +378,8 @@
 </div>
 
 <div class="sheet hidden" id="sheet">
-  <div class="box">
-    <h2 id="sheetTitle"></h2>
-    <div id="sheetList"></div>
+  <div class="box plain">
+    <div id="sheetLeaf"></div>
     <button class="close" id="sheetClose">Schliessen</button>
   </div>
 </div>
@@ -351,7 +444,8 @@ var loading = false;
 var lastLoad = 0;
 
 var state = {
-  who: 'all',
+  who: [],              // Namen der gewählten Personen, leer = alle
+  day: null,            // der Tag auf dem Abreissblatt links
   mode: window.matchMedia('(max-width: 700px)').matches ? 'AGENDA' : 'MONTH',
   anchor: null
 };
@@ -488,6 +582,14 @@ document.addEventListener('keydown', function (e) {
   else if (e.key === 'Escape') { entered = []; drawDots(); }
 });
 
+// Mit den Pfeiltasten tageweise blättern
+document.addEventListener('keydown', function (e) {
+  if (!DATA || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
+  if (document.querySelector('.gate:not(.hidden), #plan:not(.hidden)')) return;
+  if (e.key === 'ArrowRight') goDay(shift(state.day, 1));
+  else if (e.key === 'ArrowLeft') goDay(shift(state.day, -1));
+});
+
 function submitCode() {
   checking = true;
   gateMsg('Einen Moment …');
@@ -532,6 +634,8 @@ function showGate() {
 /* ---- Daten ---- */
 function indexEvents(json) {
   DATA = json;
+  // Wer nicht mehr vorkommt, darf die Auswahl nicht leer filtern.
+  state.who = state.who.filter(function (n) { return json.people.some(function (p) { return p.name === n; }); });
   BY_DAY = {};
   json.events.forEach(function (ev) {
     for (var k = ev.s; ; k = shift(k, 1)) {
@@ -607,8 +711,9 @@ function showError(err) {
 
 function eventsOn(k, who) {
   var list = BY_DAY[k] || [];
+  // Nach Namen, nicht nach Nummer: die Nummern verschieben sich, wenn jemand nichts hat.
   var w = who === undefined ? state.who : who;
-  if (w !== 'all') list = list.filter(function (e) { return e.p === w; });
+  if (w.length) list = list.filter(function (e) { return w.indexOf(personOf(e).name) !== -1; });
   return list;
 }
 
@@ -634,11 +739,148 @@ function evNode(ev, withWho, withEnd) {
   var html = '<span class="d"></span>';
   if (!ev.allDay) html += '<span class="tm">' + (withEnd ? ev.st + '–' + ev.et : ev.st) + '</span>';
   html += '<span class="tt">' + esc(ev.t);
-  if (withWho && state.who === 'all') html += ' <span class="who">· ' + esc(person.name) + '</span>';
+  if (withWho && state.who.length !== 1) html += ' <span class="who">· ' + esc(person.name) + '</span>';
   if (withWho && ev.loc) html += ' <span class="loc">· ' + esc(ev.loc) + '</span>';
   html += '</span>';
   el.innerHTML = html;
   return el;
+}
+
+/** Termin mit Zeitspalte, Farbbalken, Titel und Ort — für Blatt, Liste und Agenda. */
+function itemNode(ev, k) {
+  var person = personOf(ev);
+  var el = document.createElement('div');
+  el.className = 'item';
+  el.style.setProperty('--c', person.color);
+  var t = 'ganzer Tag';
+  if (!ev.allDay) {
+    var from = ev.s === k ? ev.st : '00:00', to = ev.e === k ? ev.et : '24:00';
+    t = from + (to !== from ? '<small>' + to + '</small>' : '');
+  }
+  var sub = [];
+  if (state.who.length !== 1) sub.push(person.name);
+  if (ev.loc) sub.push(ev.loc.replace(/\s*\n\s*/g, ', '));
+  el.innerHTML = '<div class="t">' + t + '</div><div class="bar"></div><div class="x"><b>' + esc(ev.t) + '</b>' +
+    sub.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+  return el;
+}
+
+/* ---- Abreissblatt: ein Tag ---- */
+
+/** Spuren: eine Zeile pro Person, darunter die Lücken, in denen alle frei sind. */
+function lanesNode(k) {
+  var timed = timedOn(k);
+  var lanes = [];
+  eventsOn(k).forEach(function (ev) {
+    var p = personOf(ev);
+    var lane = lanes.filter(function (l) { return l.person.name === p.name; })[0];
+    if (!lane) { lane = { person: p, full: false, spans: [] }; lanes.push(lane); }
+    if (ev.allDay) lane.full = true;
+  });
+  if (!timed.length) return null;
+  timed.forEach(function (t) {
+    var name = personOf(t.ev).name;
+    lanes.forEach(function (l) { if (l.person.name === name) l.spans.push([t.a, t.b]); });
+  });
+
+  // Immer mindestens 8–22 Uhr, damit man die Tage miteinander vergleichen kann.
+  var lo = 480, hi = 1320;
+  timed.forEach(function (t) { lo = Math.min(lo, Math.floor(t.a / 60) * 60); hi = Math.max(hi, Math.ceil(t.b / 60) * 60); });
+  var pct = function (m) { return (m - lo) / (hi - lo) * 100; };
+  var bar = function (a, b, cls) { return '<i class="' + cls + '" style="left:' + pct(a) + '%;width:' + (pct(b) - pct(a)) + '%"></i>'; };
+
+  var html = '';
+  lanes.forEach(function (l) {
+    html += '<div class="lane" style="--c:' + esc(l.person.color) + '"><span>' + esc(l.person.name) + '</span><div class="track">' +
+      (l.full ? bar(lo, hi, 'full') : '') + l.spans.map(function (s) { return bar(s[0], s[1], ''); }).join('') + '</div></div>';
+  });
+
+  var free = [], cur = lo;
+  timed.map(function (t) { return [t.a, t.b]; }).forEach(function (b) {
+    if (b[0] - cur >= 30) free.push([cur, b[0]]);
+    cur = Math.max(cur, b[1]);
+  });
+  if (hi - cur >= 30) free.push([cur, hi]);
+  if (free.length && state.who.length !== 1) {
+    html += '<div class="lane free"><span>Alle frei</span><div class="track">' +
+      free.map(function (s) { return bar(s[0], s[1], ''); }).join('') + '</div></div>';
+  }
+  html += '<div class="ticks">';
+  var stepMin = hi - lo > 960 ? 360 : 240;
+  for (var m = lo; m < hi - 90; m += stepMin) html += '<em style="left:' + pct(m) + '%">' + m / 60 + '</em>';
+  html += '<em style="left:100%">' + hi / 60 + '</em></div>';
+
+  var el = document.createElement('div');
+  el.className = 'lanes';
+  el.innerHTML = html;
+  return el;
+}
+
+/** Kalenderwoche nach ISO, wie sie auf Schweizer Kalendern steht. */
+function weekNo(k) {
+  var thu = shift(k, 3 - dowOf(k));
+  return Math.floor(daysBetween(keyOf(partsOf(thu).y, 1, 1), thu) / 7) + 1;
+}
+
+function dayWord(k) {
+  var n = daysBetween(todayKey(), k);
+  if (n === 0) return 'Heute';
+  if (n === 1) return 'Morgen';
+  if (n === -1) return 'Gestern';
+  return n > 0 ? 'In ' + n + ' Tagen' : 'Vor ' + -n + ' Tagen';
+}
+
+function leafNode(k) {
+  var kp = partsOf(k);
+  var leaf = document.createElement('div');
+  leaf.className = 'leaf';
+  leaf.innerHTML =
+    '<div class="strip"><button data-go="-1" aria-label="Tag zurück">‹</button><span>' + dayWord(k) +
+    '</span><button data-go="1" aria-label="Tag vor">›</button></div><div class="perf"></div>' +
+    '<div class="leafhead"><div class="leafnum' + (dowOf(k) === 6 ? ' sun' : '') + '">' + kp.d + '</div>' +
+    '<div class="leafday"><b>' + WD_LANG[dowOf(k)] + '</b><span>' + MONTHS[kp.m - 1] + ' ' + kp.y + '</span>' +
+    '<span>Woche ' + weekNo(k) + '</span></div></div><div class="leafbody"></div>';
+  leaf.querySelector('.strip').onclick = function (e) {
+    var b = e.target.closest('button');
+    if (b) goDay(shift(state.day, +b.dataset.go));
+  };
+  var body = leaf.querySelector('.leafbody');
+  var list = eventsOn(k);
+  var lanes = lanesNode(k);
+  if (lanes) body.appendChild(lanes);
+  list.forEach(function (ev) { body.appendChild(itemNode(ev, k)); });
+  if (!list.length) body.innerHTML = '<div class="empty">Nichts eingetragen.</div>';
+  return leaf;
+}
+
+var leafDay = null;      // was gerade auf dem Blatt steht
+
+function renderLeaf() {
+  var side = document.getElementById('side');
+  var old = side.querySelector('.leaf:not(.torn)');
+  // Vorwärts blättern reisst das alte Blatt ab.
+  if (old && leafDay && state.day > leafDay) {
+    old.classList.add('torn');
+    setTimeout(function () { old.remove(); }, 450);
+  } else if (old) {
+    old.remove();
+  }
+  side.appendChild(leafNode(state.day));
+  leafDay = state.day;
+
+  var overlay = document.getElementById('sheetLeaf');
+  overlay.innerHTML = '';
+  overlay.appendChild(leafNode(state.day));
+}
+
+/** Tag auswählen; die Ansicht rechts zieht nach, wenn der Tag dort nicht sichtbar ist. */
+function goDay(k) {
+  state.day = k;
+  var a = state.anchor;
+  if (state.mode === 'MONTH') { if (k.slice(0, 7) !== a.slice(0, 7)) state.anchor = k; }
+  else if (state.mode === 'AGENDA') { if (k < a || daysBetween(a, k) >= 120) state.anchor = k; }
+  else state.anchor = k;
+  load(false);
 }
 
 /* ---- Monat ---- */
@@ -655,18 +897,24 @@ function renderMonth(view) {
 
   var grid = document.createElement('div');
   grid.className = 'grid';
-  for (var i = 0; i < 42; i++) {
+  // Nur so viele Wochen, wie der Monat braucht, und so viele Termine, wie hineinpassen.
+  var weeks = Math.ceil((dowOf(first) + new Date(Date.UTC(p.y, p.m, 0)).getUTCDate()) / 7);
+  var fits = Math.max(1, Math.floor(((view.clientHeight - 40) / weeks - 34) / 20));
+  for (var i = 0; i < weeks * 7; i++) {
     var k = shift(start, i);
     var kp = partsOf(k);
     var cell = document.createElement('button');
-    cell.className = 'cell' + (kp.m !== p.m ? ' out' : '') + (k === today ? ' today' : '');
+    cell.className = 'cell' + (kp.m !== p.m ? ' out' : '') + (k === today ? ' today' : '') +
+      (i % 7 === 6 ? ' sun' : '') + (k === state.day ? ' sel' : '');
     cell.innerHTML = '<span class="num">' + kp.d + '</span>';
     var list = eventsOn(k);
-    list.slice(0, 3).forEach(function (ev) { cell.appendChild(evNode(ev, false)); });
-    if (list.length > 3) {
+    // Passt nicht alles, braucht «+n» selbst eine Zeile.
+    var n = list.length > fits ? fits - 1 : list.length;
+    list.slice(0, n).forEach(function (ev) { cell.appendChild(evNode(ev, false)); });
+    if (list.length > n) {
       var more = document.createElement('span');
       more.className = 'more';
-      more.textContent = '+' + (list.length - 3);
+      more.textContent = (n ? '+' : '') + (list.length - n) + (n ? '' : ' Termine');
       cell.appendChild(more);
     }
     cell.onclick = (function (day) { return function () { openSheet(day); }; })(k);
@@ -736,8 +984,11 @@ function renderWeekGrid(view) {
   head.innerHTML = '<div></div>';
   days.forEach(function (k, i) {
     var kp = partsOf(k);
-    head.innerHTML += '<div class="wk-dh' + (k === today ? ' today' : '') + '">' +
-      '<span>' + WD[i] + ' ' + kp.d + '.</span></div>';
+    var b = document.createElement('button');
+    b.className = 'wk-dh' + (k === today ? ' today' : '') + (i === 6 ? ' sun' : '') + (k === state.day ? ' sel' : '');
+    b.innerHTML = WD[i] + ' <b>' + kp.d + '</b>';
+    b.onclick = function () { openSheet(k); };
+    head.appendChild(b);
   });
   wk.appendChild(head);
 
@@ -800,7 +1051,7 @@ function renderWeekGrid(view) {
       b.style.left = (it.col / it.ncols) * 100 + '%';
       b.style.width = (100 / it.ncols) + '%';
       b.innerHTML = '<b>' + esc(it.ev.t) + '</b>' +
-        (it.b - it.a >= 45 ? '<i>' + it.ev.st + '</i>' : '');
+        (it.b - it.a >= 60 ? '<i>' + it.ev.st + '</i>' : '');
       b.onclick = function (e) { e.stopPropagation(); openSheet(k); };
       col.appendChild(b);
     });
@@ -821,11 +1072,10 @@ function renderWeekList(view) {
     var k = shift(start, i);
     var kp = partsOf(k);
     var day = document.createElement('div');
-    day.className = 'day' + (k === today ? ' today' : '');
-    day.innerHTML = '<h3>' + WD[i] + ' ' + kp.d + '.' + kp.m + '.</h3>';
+    day.className = 'day' + (k === today ? ' today' : '') + (i === 6 ? ' sun' : '');
+    day.innerHTML = '<h3><b>' + kp.d + '</b>' + WD_LANG[i] + '</h3>';
     var list = eventsOn(k);
-    if (!list.length) day.innerHTML += '<div class="more">–</div>';
-    list.forEach(function (ev) { day.appendChild(evNode(ev, true, true)); });
+    list.forEach(function (ev) { day.appendChild(itemNode(ev, k)); });
     wrap.appendChild(day);
   }
   view.appendChild(wrap);
@@ -837,6 +1087,7 @@ function renderAgenda(view) {
   var wrap = document.createElement('div');
   wrap.className = 'ag';
   var shown = 0;
+  var month = null;
   for (var i = 0; i < 120; i++) {
     var k = shift(state.anchor, i);
     var list = eventsOn(k);
@@ -844,13 +1095,17 @@ function renderAgenda(view) {
     shown++;
     var kp = partsOf(k);
     var row = document.createElement('div');
-    row.className = 'agday' + (k === today ? ' today' : '');
+    if (kp.m !== month) {
+      month = kp.m;
+      if (shown > 1) wrap.innerHTML += '<h2>' + MONTHS[kp.m - 1] + '</h2>';
+    }
+    row.className = 'agday' + (k === today ? ' today' : '') + (dowOf(k) === 6 ? ' sun' : '');
     row.innerHTML =
       '<div class="when"><div class="dnum">' + kp.d + '</div>' +
-      '<div class="dwd">' + WD[dowOf(k)] + ' ' + MONTHS[kp.m - 1].slice(0, 3) + '</div></div>';
+      '<div class="dwd">' + WD_LANG[dowOf(k)] + '</div></div>';
     var listEl = document.createElement('div');
     listEl.className = 'list';
-    list.forEach(function (ev) { listEl.appendChild(evNode(ev, true, true)); });
+    list.forEach(function (ev) { listEl.appendChild(itemNode(ev, k)); });
     row.appendChild(listEl);
     wrap.appendChild(row);
   }
@@ -858,19 +1113,10 @@ function renderAgenda(view) {
   view.appendChild(wrap);
 }
 
-/* ---- Tages-Overlay ---- */
+/* ---- Tag antippen: breit auf dem Blatt links, schmal als Overlay ---- */
 function openSheet(k) {
-  var list = eventsOn(k);
-  var kp = partsOf(k);
-  document.getElementById('sheetTitle').textContent =
-    WD_LANG[dowOf(k)] + ', ' + kp.d + '. ' + MONTHS[kp.m - 1] + ' ' + kp.y;
-  var box = document.getElementById('sheetList');
-  box.innerHTML = '';
-  if (!list.length) box.innerHTML = '<div class="empty">Keine Termine.</div>';
-  list.forEach(function (ev) {
-    box.appendChild(evNode(ev, true, true));
-  });
-  document.getElementById('sheet').classList.remove('hidden');
+  goDay(k);
+  if (window.matchMedia('(max-width: 1000px)').matches) document.getElementById('sheet').classList.remove('hidden');
 }
 
 /* ------------------------------------------------------------------
@@ -941,7 +1187,6 @@ function renderSlots(list, o) {
   }
   var head = document.createElement('div');
   head.className = 'sub';
-  head.style.cssText = 'font-size:.8rem;color:#888;margin-bottom:8px';
   head.textContent = list.length + (list.length === 10 ? ' Vorschläge (erste 10)' : ' Vorschläge');
   box.appendChild(head);
 
@@ -951,8 +1196,8 @@ function renderSlots(list, o) {
     el.className = 'slot';
     var when = s.allDay ? 'ganztägig' : fromMin(s.startMin) + '–' + fromMin(s.endMin);
     el.innerHTML =
-      '<h4>' + WD_LANG[dowOf(s.day)] + ', ' + kp.d + '. ' + MONTHS[kp.m - 1] + '</h4>' +
-      '<div class="sub">' + when + '</div>';
+      '<div class="dnum">' + kp.d + '</div><div class="body"><h4>' + WD_LANG[dowOf(s.day)] + ', ' + kp.d + '. ' + MONTHS[kp.m - 1] + '</h4>' +
+      '<div class="sub">' + when + '</div></div>';
 
     // Vorschau: was an dem Tag schon läuft, mit dem Vorschlag an seinem Platz
     var prev = document.createElement('div');
@@ -967,7 +1212,7 @@ function renderSlots(list, o) {
       if (r.isNew) {
         var n = document.createElement('div');
         n.className = 'new';
-        n.textContent = '➕ ' + when + '  Neuer Termin';
+        n.textContent = when + '  Neuer Termin';
         prev.appendChild(n);
       } else {
         prev.appendChild(evNode(r.ev, true, true));
@@ -979,7 +1224,7 @@ function renderSlots(list, o) {
       none.textContent = 'Sonst nichts an diesem Tag.';
       prev.appendChild(none);
     }
-    el.appendChild(prev);
+    el.querySelector('.body').appendChild(prev);
     box.appendChild(el);
   });
 }
@@ -1048,15 +1293,22 @@ function renderTabs() {
   var people = document.getElementById('people');
   people.innerHTML = '';
   if (!DATA) return;
-  var tabs = [{ name: 'Alle', color: '#111', key: 'all' }];
-  DATA.people.forEach(function (p, i) { tabs.push({ name: p.name, color: p.color, key: i }); });
-  tabs.forEach(function (t) {
+  // Mehrere Personen gleichzeitig wählbar; «Alle» hebt die Auswahl auf.
+  var chip = function (name, color, on, click) {
     var b = document.createElement('button');
-    b.className = 'chip' + (String(state.who) === String(t.key) ? ' on' : '');
-    b.style.setProperty('--c', t.color);
-    b.innerHTML = '<span class="dot"></span>' + esc(t.name);
-    b.onclick = function () { state.who = t.key; remember('cal.who', String(t.key)); render(); };
+    b.className = 'chip' + (on ? ' on' : '');
+    b.setAttribute('aria-pressed', on);
+    if (color) b.style.setProperty('--c', color);
+    b.innerHTML = (color ? '<span class="dot"></span>' : '') + esc(name);
+    b.onclick = function () { click(); remember('cal.names', JSON.stringify(state.who)); render(); };
     people.appendChild(b);
+  };
+  chip('Alle', null, !state.who.length, function () { state.who = []; });
+  DATA.people.forEach(function (p) {
+    var at = state.who.indexOf(p.name);
+    chip(p.name, p.color, at !== -1, function () {
+      if (at === -1) state.who.push(p.name); else state.who.splice(at, 1);
+    });
   });
 }
 
@@ -1091,6 +1343,8 @@ function render() {
     b.classList.toggle('on', b.dataset.mode === state.mode);
   });
   var view = document.getElementById('view');
+  var scroll = view.dataset.key === state.mode + state.anchor ? view.scrollTop : 0;
+  view.dataset.key = state.mode + state.anchor;
   view.innerHTML = '';
   view.classList.toggle('fit', state.mode === 'WEEK' || state.mode === 'MONTH');
   if (!DATA) { view.innerHTML = '<div class="loading">Kalender werden geladen …</div>'; return; }
@@ -1098,6 +1352,8 @@ function render() {
   else if (state.mode === 'WEEK') renderWeekGrid(view);
   else if (state.mode === 'LIST') renderWeekList(view);
   else renderAgenda(view);
+  view.scrollTop = scroll;
+  renderLeaf();
 }
 
 /* ---- Bedienung ---- */
@@ -1108,22 +1364,27 @@ function step(dir) {
     while (m < 1) { m += 12; y--; }
     state.anchor = keyOf(y, m, 1);
   } else if (state.mode === 'WEEK' || state.mode === 'LIST') {
-    state.anchor = shift(state.anchor, 7 * dir);
+    state.anchor = state.day = shift(state.anchor, 7 * dir);
   } else {
     state.anchor = shift(state.anchor, 30 * dir);
   }
+  // Ist heute in der neuen Ansicht zu sehen, zeigt das Blatt heute, sonst den ersten Tag.
+  var t = todayKey();
+  if (state.mode === 'MONTH') state.day = t.slice(0, 7) === state.anchor.slice(0, 7) ? t : state.anchor;
+  else if (state.mode === 'AGENDA') state.day = state.anchor;
   load(false);
 }
 
 document.getElementById('prev').onclick = function () { step(-1); };
 document.getElementById('next').onclick = function () { step(1); };
-document.getElementById('today').onclick = function () { state.anchor = todayKey(); load(false); };
+document.getElementById('today').onclick = function () { state.anchor = state.day = todayKey(); load(false); };
 document.getElementById('reload').onclick = function () { load(true, true); };
 document.getElementById('openPlan').onclick = openPlan;
 document.getElementById('modes').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
   state.mode = b.dataset.mode;
+  state.anchor = state.day;
   remember('cal.mode', state.mode);
   render();
 };
@@ -1140,7 +1401,7 @@ document.getElementById('plan').onclick = function (e) {
   if (e.target === this) this.classList.add('hidden');
 };
 window.addEventListener('resize', function () {
-  if (state.mode === 'WEEK' && DATA) render();
+  if ((state.mode === 'WEEK' || state.mode === 'MONTH') && DATA) render();
 });
 
 // Beim Zurückkommen nach längerer Pause frisch laden (Wandtablet).
@@ -1149,12 +1410,13 @@ document.addEventListener('visibilitychange', function () {
 });
 
 (function start() {
-  var who = recall('cal.who');
-  if (who === 'all') state.who = 'all';
-  else if (who !== null && !isNaN(+who)) state.who = +who;
+  try {
+    var names = JSON.parse(recall('cal.names') || '[]');
+    if (Array.isArray(names)) state.who = names;
+  } catch (e) {}
   var mode = recall('cal.mode');
   if (['MONTH', 'WEEK', 'LIST', 'AGENDA'].indexOf(mode) !== -1) state.mode = mode;
-  state.anchor = todayKey();
+  state.anchor = state.day = todayKey();
   buildGate();
   load(true);
 })();
